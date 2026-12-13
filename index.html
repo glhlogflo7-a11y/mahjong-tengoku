@@ -1148,9 +1148,9 @@ function flatLayout(reveal,info){
  const rest=info.rest||[],dr=info.dr,modes=info.modes||{},gd=info.gd||{},M0=S.melds[0];
  const hint=(S.phase==='p_turn'&&!S.riichi[0]&&!reveal)?autoHint3():-1;
  const mt=M0.reduce((a,m)=>a+m.tiles.length+(m.t==='an'?0:.44),0)*.8+M0.length*.3;
- const hb=land?6:12,n=rest.length+(dr?1.3:0)+mt+.4,aw=W-16;
+ const pl0=box('#plate0'),hb=land?6:Math.max(12,pl0?Math.round(st.bottom-pl0.top+6):70),n=rest.length+(dr?1.3:0)+mt+.4,aw=W-16;
  const hw=Math.max(16,Math.min(land?Math.min(60,H*.13):54,aw/n));
- $('#app').style.setProperty('--hh',Math.round(hw*1.44+(Object.keys(gd).length?18:6))+'px');
+ const gdN=Object.keys(gd).length?18:6;$('#app').style.setProperty('--hh',Math.max(0,Math.round(land?hw*1.44+gdN:hb+hw*1.44+gdN-76))+'px');
  const hc=t=>{if(reveal)return '';const m=modes[t.id]||0;let c=m===2?'sel':m===3?'ok':m===1?'no':'';if(!m&&t.id===hint)c='hn';if(dr&&t===dr)c+=' drw';return c;};
  const ht=t=>{let x=tileHTML(t,hc(t));if(!reveal&&gd[t.k]!==undefined)x=x.replace(/<\/span>$/,`<b class="bd">待${gd[t.k]}</b></span>`);return x;};
  const seq=dr?[...rest,dr]:rest;
