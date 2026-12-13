@@ -1262,7 +1262,7 @@ $('#acts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
 // ---------- 画面・設定
 const OO=[[true,'あり'],[false,'なし']];
 const SEGS={len:[[0,'東風戦'],[1,'半荘戦']],guide:[[true,'ON'],[false,'OFF']],aka:OO,kuitan:OO,ippatsu:OO,ura:OO,abh:[[true,'積む'],[false,'積まない']],cpu:[[0,'弱い'],[1,'普通'],[2,'強い']],naki:[[true,'する'],[false,'しない']],tbl3:[[true,'3D'],[false,'平面']],t3:[[true,'立体風'],[false,'平ら']],bgm:[[true,'ON'],[false,'OFF']],se:[[true,'ON'],[false,'OFF']]};
-function segs(){const pk=$('#pick');if(pk)pk.innerHTML=CH.map((c,i)=>`<button class="${ST.chara===i?'on':''}" data-c="${i}"><span class="av">${avatarSVG(c,ST.chara===i?'smile':'n')}</span>${c.name}</button>`).join('');$$('.seg').forEach(s=>{const k=s.dataset.set;s.innerHTML=SEGS[k].map(([v,l])=>`<button class="${ST[k]===v?'on':''}" data-v="${v}">${l}</button>`).join('');});
+function segs(){const pk=$('#pick');if(pk)pk.innerHTML=CH.map((c,i)=>`<button class="${ST.chara===i?'on':''}" data-c="${i}"><span class="av">${avatarSVG(c,ST.chara===i?'smile':'n')}</span>${c.name}</button>`).join('');$$('.seg').forEach(s=>{const k=s.dataset.set;const cur=k==='tbl3'?!flatOn3():ST[k];s.innerHTML=SEGS[k].map(([v,l])=>`<button class="${cur===v?'on':''}" data-v="${v}">${l}</button>`).join('');});
  $('#bBgm').textContent=ST.bgm?'♪ BGM':'♪ OFF';}
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.closest('.seg').dataset.set,raw=b.dataset.v,v=(k==='cpu'||k==='len')?+raw:raw==='true';ST[k]=v;saveSet();if(k==='bgm'){v?bgmOn():bgmOff();}if(k==='t3'){applyT3();}if(k==='tbl3'){applyTbl3(true);}if(S&&S.hands)render();segs();se('tap');});
 $('#bBgm').onclick=()=>{ST.bgm=!ST.bgm;saveSet();ST.bgm?bgmOn():bgmOff();segs();};
