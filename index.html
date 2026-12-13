@@ -1140,6 +1140,7 @@ function flatMeld3(m){const ts=m.tiles,called=ts.find(t=>t.id===m.called),added=
  if(m.t==='chi')order=[called,...ts.filter(t=>t!==called)];else if(m.t==='an')order=ts;
  else{const rest=ts.filter(t=>t!==called&&t!==added);order=[rest[0],called,...(added?[added]:[]),...rest.slice(1)];}
  return '<span class="fmd">'+order.map((t,i)=>{if(!t)return '';if(m.t==='an'&&(i===0||i===order.length-1))return backHTML();return tileHTML(t,m.t!=='an'&&(t===called||t===added)?'rot':'');}).join('')+'</span>';}
+function flatKey3(){if(!S||!S.hands)return;const key=[S.wst,S.kyoku,S.honba,(S.dice||[]).join()].join(':');if(key!==handKey3){handKey3=key;lastDrop3=null;undoSnap3=null;hint3=-1;}}
 function flatLayout(reveal,info){
  const f=$('#flat');if(!f||!S||!S.hands)return;
  const st=$('#stage').getBoundingClientRect(),W=st.width||innerWidth,H=st.height||innerHeight,land=W>H;
@@ -1196,7 +1197,7 @@ function render(reveal){if(!S||!S.hands)return;
  const ht=(t,c)=>{let x=handHTML(t,c);if(gd[t.k]!==undefined)x=x.replace('</span>',`<b class="bd">待${gd[t.k]}</b></span>`);return x;};
  $('#bAuto').classList.toggle('on',autoT);$('#m0').innerHTML='';$('#m1').innerHTML='';
  const MODES={};for(const t of h){const c=cls(t);MODES[t.id]=c.includes(' sel')?2:c.includes(' ok')?3:c.includes(' no')?1:0;}
- document.body.classList.toggle('tbl2d',flatOn3());const L3={rest,dr,modes:MODES,gd};if(!flatOn3())threeLayout(reveal,L3);
+ document.body.classList.toggle('tbl2d',flatOn3());const L3={rest,dr,modes:MODES,gd};if(!flatOn3())threeLayout(reveal,L3);else flatKey3();
  let hint='';
  if(myTurn){const s=shanten(cnt(h));hint=s===-1?'和了形':s===0?'テンパイにとれます':`${s}向聴`;
   if(kk.length&&!rp)hint+='　喰い替え不可の牌あり';else if(rp)hint+='　光っている牌を捨ててリーチ';else if(ptype!=='mouse'&&S.river[0].length<2)hint+='　2回タップで捨てる';}
