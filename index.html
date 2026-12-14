@@ -158,7 +158,7 @@ body.ultra.tbl2d #flat{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b
 #flat .fo,#flat .fh{position:absolute;display:flex;align-items:flex-end;justify-content:center;gap:0}
 #flat .fmid{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 #flat .fr{display:flex;flex-wrap:wrap;gap:2px 1px;align-content:flex-start;align-items:flex-end;min-height:calc(var(--w)*1.44)}
-#flat .fr.op{flex-wrap:wrap-reverse;align-content:flex-end}
+#flat .fr.op{flex-wrap:wrap-reverse;align-content:flex-end;flex-direction:row-reverse}#flat .fr.op .t>svg{transform:rotate(180deg)}
 #flat .fr .t.cl{opacity:.35}
 #flat .fr .t.last svg{filter:drop-shadow(0 0 3px #ffd84a) drop-shadow(0 0 3px #ffd84a)}
 #flat .fr .t.last{animation:fdrop .3s ease-out}@keyframes fdrop{from{transform:translateY(-40%);opacity:.2}}
@@ -1034,7 +1034,7 @@ async function vsIntro(){const c=ch(),v=$('#vs');
 const kyokuShort=()=>(S.kyoku<4?'東':'南')+(S.kyoku%4+1)+'局';
 // ===================== 3D卓（Three.js・翠卓の牌と卓） =====================
 const TW=1,TH=1.36,TD=.8,M3={},dice3=[],wall3=[],rip3=[],sticks3=[];
-let R3=null,QLY,QSIDE,QSTAND,QCPU,QDOWN,QQ,LAY={hz:9.3,cz:-8.9,wz:-10.9,cap:r=>r<2?3.15:6.25},camBase=null,hover3=-1,sel3=-1,lastDrop3=null,handKey3='',spawn3=null,glow3,selL3,lastM3,felt3,atlasCtx3,atlasTex3,panelCtx3,panelTex3,shake3=0,gd3={};
+let QLYR3,QSDR3;let R3=null,QLY,QSIDE,QSTAND,QCPU,QDOWN,QQ,LAY={hz:9.3,cz:-8.9,wz:-10.9,cap:r=>r<2?3.15:6.25},camBase=null,hover3=-1,sel3=-1,lastDrop3=null,handKey3='',spawn3=null,glow3,selL3,lastM3,felt3,atlasCtx3,atlasTex3,panelCtx3,panelTex3,shake3=0,gd3={};
 const AIDX=t=>t.r?(t.k===4?34:t.k===13?35:36):t.k;
 function rr3(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function face3(c,k,red){
@@ -1064,7 +1064,7 @@ function gl3ok(){try{const c=document.createElement('canvas');return !!(window.W
 function init3D(){
  if(!window.THREE||!gl3ok())return;
  const E=new THREE.Euler();QQ=(x,y,z=0)=>new THREE.Quaternion().setFromEuler(E.set(x,y,z,'YXZ'));
- QLY=QQ(-Math.PI/2,0);QSIDE=QQ(-Math.PI/2,Math.PI/2);QSTAND=QQ(-.86,0);QCPU=QQ(-.26,Math.PI);QDOWN=QQ(Math.PI/2,Math.PI);
+ QLY=QQ(-Math.PI/2,0);QSIDE=QQ(-Math.PI/2,Math.PI/2);QSTAND=QQ(-.86,0);QCPU=QQ(-.26,Math.PI);QDOWN=QQ(Math.PI/2,Math.PI);QLYR3=QQ(-Math.PI/2,Math.PI);QSDR3=QQ(-Math.PI/2,-Math.PI/2);
  const cv=$('#cv3'),renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(44,1,.5,200);R3={renderer,scene,camera};
@@ -1117,7 +1117,7 @@ function tile3(t){let g=M3[t.id];if(g)return g;g=new THREE.Group();const b=new T
  g.userData={id:t.id,tp:new THREE.Vector3(),tq:new THREE.Quaternion(),cur:new THREE.Vector3(),ts:1,used:false,hop:0};g.visible=false;R3.scene.add(g);M3[t.id]=g;return g;}
 function place3(t,x,y,z,q,s=1,mode=0){const g=tile3(t),u=g.userData;u.tp.set(x,y,z);u.tq.copy(q);u.ts=s;u.used=true;g.children[0].material=R3.mb[mode];g.children[1].material=R3.mf[mode];
  if(!g.visible){g.visible=true;const sp=spawn3||new THREE.Vector3(0,4,0);u.cur.copy(sp);g.position.copy(sp);g.quaternion.copy(QDOWN);g.scale.setScalar(s)}}
-function wallShown3(){return S&&S.wall?Math.max(0,Math.min(72,Math.ceil(S.wall.length/96*72))):72}
+function wallShown3(){return S&&S.wall?Math.max(14,Math.min(72,14+Math.ceil(S.wall.length/96*58))):72}
 function wallEnd3(){const n=wallShown3();return n?wall3[n-1].position.clone().add(new THREE.Vector3(0,.4,0)):new THREE.Vector3(0,3,LAY.wz)}
 function meldW3(ms,s){let w=0;for(const m of ms)w+=(m.tiles.length-1)*s+TH*s+.18;return w}
 function placeMelds3(p,ms,x,z,s){
@@ -1144,12 +1144,13 @@ function threeLayout(reveal,info){
  {const d1=S.hands[1].find(t=>t.id===S.drawn1),rest=sortT(S.hands[1].filter(t=>t!==d1)),M=S.melds[1],seq=d1?[...rest,d1]:rest,hw=seq.length*1.03+(d1?.35:0),total=hw+(M.length?meldW3(M,ms)+.3:0);let x=-total/2;
   if(M.length)x=placeMelds3(1,M,x,LAY.cz-.2,ms)+.3;
   seq.forEach(t=>{if(d1&&t===d1)x+=.35;const cx=x+.515;if(reveal){place3(t,cx,TD/2,LAY.cz-.2,QLY);stag3(t);}else place3(t,cx,.72,LAY.cz,QCPU);x+=1.03;});}
- for(const p of [0,1]){const cap=LAY.cap;let row=0,x=-cap(0);
-  S.river[p].forEach(e=>{if(e.cl)return;const w=e.ri?TH:TW;if(x+w>cap(row)+.1){row++;x=-cap(row)}const z=p?-(1.95+row*1.38):(1.95+row*1.38);place3(e.t,x+w/2,TD/2,z,e.ri?QSIDE:QLY);x+=w+.03;});}
- S.doraInd.slice(0,S.doraN).forEach((t,i)=>place3(t,3.75+i*1.0,TD/2*.9,-.2,QLY,.9));
+ {const land3=LAY.hz<10,RN=land3?4:5,MX=land3?14:12;
+ for(const p of [0,1]){const vis=S.river[p].filter(e=>!e.cl),n=vis.length,wide=Math.min(MX,Math.max(6,Math.ceil((n-12)/(RN-2)))),cap=r=>(r<2?6:wide)*1.03/2+.05,qa=p?QLYR3:QLY,qs=p?QSDR3:QSIDE;let row=0,x=-cap(0);
+  vis.forEach(e=>{const w=e.ri?TH:TW;if(x+w>cap(row)+.45){row++;x=-cap(row)}const z=p?-(1.95+row*1.38):(1.95+row*1.38),cx=x+w/2;place3(e.t,p?-cx:cx,TD/2,z,e.ri?qs:qa);x+=w+.03;});}}
+ S.doraInd.slice(0,S.doraN).forEach((t,i)=>{const m=wall3[5+i*2];place3(t,m?m.position.x:-5.66+i*.87,TD*.86*1.5,LAY.wz,QLY,.86,4);});
  spawn3=null;
  for(const id in M3){const g=M3[id];if(!g.userData.used)g.visible=false}
- const ws=wallShown3();wall3.forEach((m,k)=>m.visible=k<ws);
+ const ws=wallShown3(),dn=S.doraN||0;wall3.forEach((m,k)=>m.visible=(k<ws||k<14)&&!(k>=5&&k<14&&k%2===1&&(k-5)/2<dn));
  sticks3[0].visible=!!S.riichi[0];sticks3[1].visible=!!S.riichi[1];
  if(S.lastD&&S.lastD.t.id!==lastDrop3&&M3[S.lastD.t.id]&&M3[S.lastD.t.id].visible){lastDrop3=S.lastD.t.id;const g=M3[lastDrop3];g.userData.hop=performance.now();setTimeout(()=>{if(g.visible)ripple3(g.userData.tp)},340);}
  if(reveal)revKey3=handKey3;drawPanel3();badges3();}
