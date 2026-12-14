@@ -25,6 +25,42 @@ body.flat .t svg{filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
 .t.rot{width:calc(var(--w)*1.44)}
 .t.rot svg{position:absolute;left:calc(var(--w)*.22);top:0;width:var(--w);height:calc(var(--w)*1.44);transform:translateY(calc(var(--w)*.22)) rotate(-90deg)}
 </style><style>
+/* ===== 予告・連チャン・ログボ ===== */
+#learnBox ruby rt,#ytip ruby rt{font-size:.5em;color:#ffd84a;font-weight:700;letter-spacing:0}
+#ytip ruby rt{color:#c9121c}
+.lbody p{line-height:2.05}.yki p{line-height:2}
+#stepfx{position:fixed;left:0;right:0;top:34%;z-index:34;display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none;--sc:#fff}
+#stepfx.on{display:flex;animation:stIn .35s ease-out}
+#stepfx .sp{font-weight:900;font-size:min(14vw,64px);font-style:italic;color:#111;background:var(--sc);padding:2px 30px;transform:skewX(-12deg);box-shadow:0 0 30px var(--sc),0 6px 0 rgba(0,0,0,.5);border:3px solid #fff}
+#stepfx.s1 .sp{color:#333}#stepfx.s2 .sp,#stepfx.s3 .sp{color:#fff;text-shadow:0 2px 0 #000}#stepfx.s4 .sp{color:#c9121c;animation:stG .25s ease-in-out infinite alternate}
+#stepfx .sw{font-weight:900;font-size:22px;color:#fff;text-shadow:0 0 10px var(--sc),0 2px 0 #000}
+#stepfx .sb{display:flex;gap:6px}#stepfx .sb i{width:34px;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}#stepfx .sb i.on{background:var(--sc);box-shadow:0 0 8px var(--sc)}
+@keyframes stIn{0%{transform:translateX(-100%) scale(.8);opacity:0}70%{transform:translateX(4%)}100%{transform:none;opacity:1}}
+@keyframes stG{to{filter:brightness(1.4);transform:skewX(-12deg) scale(1.06)}}
+#gjfx{position:fixed;inset:0;z-index:34;display:none;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#gjfx.on{display:flex}#gjfx .gd{font-family:'Zen Antique',serif;font-size:min(30vw,140px);color:#fff;text-shadow:0 0 20px #ff8a00,0 6px 0 #000;animation:gjD .5s cubic-bezier(.2,1.6,.4,1)}
+#gjfx .gx{font-weight:900;font-size:28px;color:#ffd84a;background:rgba(0,0,0,.7);padding:4px 20px;border-radius:10px;animation:gjD .5s .12s both}
+#gjfx.x3 .gd{color:#ffd84a;text-shadow:0 0 30px #ff2a3a,0 6px 0 #000}#gjfx.x3 .gx{color:#fff;background:#c9121c}
+@keyframes gjD{0%{transform:scale(3);opacity:0}100%{transform:none;opacity:1}}
+.nxt{text-align:center;font-weight:900;font-size:20px;margin:8px 0;color:#fff;background:linear-gradient(90deg,#7a0010,#e01a28,#7a0010);border:2px solid #ffd84a;border-radius:10px;padding:6px;animation:lampB .5s infinite alternate}
+#renB{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);z-index:12;display:none;font-weight:900;font-size:15px;padding:2px 12px;border-radius:12px;pointer-events:none;color:#222;background:linear-gradient(#fff,#bfc6cf)}
+#renB.on{display:block}#renB.r4{background:linear-gradient(#fff2a8,#e9b93e);color:#3a2205}#renB.r5{background:linear-gradient(#ffb36b,#ff2a3a);color:#fff}#renB.r7{background:linear-gradient(90deg,#ff1f5a,#ffb300,#2bd96b,#16a0ff,#9a2bff);color:#fff;text-shadow:0 1px 0 #000}
+#renPop{position:fixed;left:0;right:0;top:30%;z-index:33;display:none;flex-direction:column;align-items:center;pointer-events:none}
+#renPop.on{display:flex;animation:rpA 2s ease forwards}#renPop b{font-size:min(34vw,160px);line-height:1;font-weight:900;color:#fff;text-shadow:0 0 20px #8cf,0 6px 0 #000;font-style:italic}
+#renPop span{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000}
+#renPop.r4 b{color:#ffd84a;text-shadow:0 0 24px #ffb300,0 6px 0 #000}#renPop.r5 b{color:#ff5a2a;text-shadow:0 -8px 20px #ff8a00,0 0 30px #ff2a3a,0 6px 0 #000}
+#renPop.r7 b{background:linear-gradient(90deg,#ff1f5a,#ffb300,#2bd96b,#16a0ff,#9a2bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 0 #000)}
+@keyframes rpA{0%{opacity:0;transform:scale(2.4)}15%{opacity:1;transform:scale(.95)}25%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+body.tengoku.tbl2d #flat{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0ff,#9a2bff,#ff1f5a);background-size:400% 400%;animation:rainbow 3s linear infinite}
+body.tengoku #app::after{content:'天国モード';position:fixed;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:12;font-weight:900;font-size:13px;letter-spacing:2px;padding:2px 12px;border-radius:10px;pointer-events:none;animation:lampB .5s infinite alternate;background:linear-gradient(90deg,#ff1f5a,#ffb300,#2bd96b,#16a0ff,#9a2bff);color:#fff;text-shadow:0 1px 0 #000}
+#lgv{z-index:42}#lgv .box{max-height:92dvh;overflow:auto}
+.card7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+.card7 .d{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);font-weight:900;font-size:16px}
+.card7 .d small{font-size:8px;opacity:.7;font-weight:400}.card7 .d.got{background:#fff3f3;border:2px solid #c9121c;color:#c9121c}.card7 .d.got b{font-family:'Zen Antique',serif;font-size:20px;line-height:1}
+.card7 .d.new{animation:hanko .6s cubic-bezier(.2,1.6,.4,1)}@keyframes hanko{0%{transform:scale(2.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.mis{display:flex;flex-direction:column;gap:5px;margin:6px 0}.mi{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);border-radius:10px;padding:7px 10px;font-size:14px}.mi.ok{background:rgba(233,196,106,.25)}
+.mline{display:block;margin:4px auto 0;border:0;border-radius:12px;padding:4px 12px;font-size:12px;font-weight:900;background:rgba(233,196,106,.2);color:#ffd84a}
+</style><style>
 /* ===== 演出・ボーナス・教室 ===== */
 #lamp{position:fixed;inset:0;z-index:13;pointer-events:none;opacity:0;--lc:#3aa0ff}
 #lamp.on{animation:lampB .36s ease-in-out 3 alternate;opacity:1;box-shadow:inset 0 0 50px 14px var(--lc),inset 0 0 0 5px var(--lc)}
@@ -462,7 +498,7 @@ details li{margin:4px 0}
 <div id="res" class="ov dim"><div class="box res" id="resBox"></div></div>
 <div id="learn" class="ov dim"><div class="box" id="learnBox"></div></div>
 <div id="zukan" class="ov dim"><div class="box" id="zkBox"></div></div>
-<div id="ykfx"></div><div id="urafx"></div><div id="lamp"></div><div id="ytip"></div>
+<div id="ykfx"></div><div id="stepfx"></div><div id="gjfx"></div><div id="renB"></div><div id="renPop"></div><div id="lgv" class="ov dim"><div class="box" id="lgBox"></div></div><div id="urafx"></div><div id="lamp"></div><div id="ytip"></div>
 <div id="flash"></div><div id="call"></div><div id="banner"><span id="banT"></span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -679,7 +715,7 @@ async function startHand(){
  else if(S.forceQQ){S.forceQQ=false;qq=true;if(rnd()<1/5){sup=true;if(rnd()<1/5){ns=1+Math.floor(rnd()*6);S.superLeft=ns;}}}
  else if(rnd()<1/40){sup=true;if(rnd()<1/5){ns=1+Math.floor(rnd()*6);S.superLeft=ns;}}
  else if(rnd()<1/30){qq=true;if(rnd()<1/5){sup=true;if(rnd()<1/5){ns=1+Math.floor(rnd()*6);S.superLeft=ns;}}}
- const lp3=lampPick3(sup,ult,qq);S.lamp=lp3;if(lp3==='rainbow'&&!sup&&!S.ykm)sup=true;S.lampGood=lp3==='red'&&!sup;
+ const lp3=lampPick3(sup,ult,qq);S.lamp=lp3;if(lp3==='rainbow'&&!sup&&!S.ykm)sup=true;S.lampGood=lp3==='red'&&!sup;const yp3=yokokuPick3(sup);S.yk=yp3;if(yp3&&yp3.good&&!sup)S.lampGood=true;
  if(S.net){NET.hn++;NET.my=[];NET.seen=0;netPub();}let w=S.net?netWall3(NET.seed,NET.hn):S.daily?dailyWall3():makeWall(),mine=null;S.tpl=null;
  if(sup||S.lampGood){let bs=1e9;for(let i=0;i<2;i++){const x=makeWall(),c=cnt(x.slice(-13)),sc=shanten(c)*10-maxSuit(c);if(sc<bs){bs=sc;w=x;}}}
  const yk3=sup&&!ult&&rnd()<.4;S.supYk=yk3;if(ult||yk3||S.ykm){const tp=makeTpl();S.tpl=tp;mine=[];for(const k of shuffle(tp.k.slice()).slice(0,S.ykm?(sup?YKNS3:YKN3):11)){const i=w.findIndex(t=>t.k===k);mine.push(w.splice(i,1)[0]);}}
@@ -692,6 +728,7 @@ async function startHand(){
  setMood();setPFace('n');S.dice=[1+Math.floor(rnd()*6),1+Math.floor(rnd()*6)];render();
  lampOff3();banner(`${kyokuName()}　親：${NAME[S.dealer]}`);await wait(1300);
  feverChk3();if(S.lamp){await wait(document.body.classList.contains('ren3')||document.body.classList.contains('fever')?1300:0);await lampShow3(S.lamp);}
+ if(S.yk){if(S.yk.t==='step')await stepShow3(S.yk.n);else await gjShow3(S.yk.n);}
  if(qq){await qqShow3(sup);if(sup){S.sup=true;setMood();render();}}
  if(ult){await superShow(0,true);react('ult','shock');}else if(sup){await superShow(ns);react('sup','shock');}
  else if(rnd()<.35||S.kyoku===0&&S.honba===0)react('start','n');
@@ -915,7 +952,7 @@ async function win(p,t,tsumo,x={}){
  <div class="tip" style="text-align:center">${r.desc?r.desc+'　':''}${bonus?hb+'本場 +'+bonus+'点　':''}${kt?'供託 +'+kt*1000+'点':''}</div>
  ${mvHTML(before)}`;
  overCheck();callout(how,p);se(p===0?'win':'lose');shake3=r.yakuman||r.han>=6?.7:.25;confetti3(r.yakuman?160:r.han>=5?60:0);if(S.ykm&&p===0&&r.yakuman)S.ykWins=(S.ykWins||0)+1;ach3();render(true);popScore(before);
- renWin3(p);await wait(900);if(r.yakuman)await ykFx3(r.list.map(x=>x[0]),p);else if(r.ura&&r.list.some(x=>x[0]==='立直'||x[0]==='ダブル立直'))await uraFx3(p,t,tsumo);else await wait(300);showRes();}
+ renWin3(p);misWin3(r,p,tsumo);await wait(900);if(r.yakuman)await ykFx3(r.list.map(x=>x[0]),p);else if(r.ura&&r.list.some(x=>x[0]==='立直'||x[0]==='ダブル立直'))await uraFx3(p,t,tsumo);else await wait(300);showRes();}
 function popScore(b){for(const i of[0,1]){const d=S.scores[i]-b[i];if(!d)continue;const r=$('#sc'+i).getBoundingClientRect(),e=document.createElement('div');e.className='pop '+(d>0?'p':'m');e.textContent=(d>0?'+':'')+d.toLocaleString();e.style.left=r.left+'px';e.style.top=(r.top-6)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1700);}}
 function mvHTML(b){return `<div class="mv">${[0,1].map(i=>{const d=S.scores[i]-b[i];return `<span>${NAME[i]} <b>${S.scores[i].toLocaleString()}</b> <span class="${d>=0?'plus':'minus'}">${d>=0?'+':''}${d.toLocaleString()}</span></span>`;}).join('')}</div>`;}
 async function exhaust(){
@@ -934,11 +971,11 @@ async function abortive(why,who){
  if(who===0&&S.net)netSend('9');S.phase='settle';const before=S.scores.slice();if(ST.abh)S.honba++;
  S.res=`<div class="big" style="color:#9fd8ff">途中流局</div><div class="tot">${why}</div>${who!==undefined?`<div class="rh">${handRow(who)}</div>`:''}<div class="tip" style="text-align:center">親はそのまま、${ST.abh?S.honba+'本場になります':'本場はそのまま'}</div>${mvHTML(before)}`;
  overCheck();banner(why);render();await wait(1300);showRes();}
-function showRes(){$('#resBox').innerHTML=(lastLine?`<div class="rsay"><div class="av">${avatarSVG(ch(),mood)}</div><span>${lastLine}</span></div>`:'')+S.res+reviewHTML3()+`<button class="btn" id="bNext">${S.phase==='over'?'結果を見る':'次の局へ'}</button>`;$('#res').classList.add('on');if(S.net){NET.done=NET.hn;netPub();}$('#bNext').onclick=async()=>{se('tap');if(S.net&&!(await netWaitDone()))return;S.res=null;$('#res').classList.remove('on');if(S.phase==='over')showFinal();else run(startHand());};}
+function showRes(){$('#resBox').innerHTML=(lastLine?`<div class="rsay"><div class="av">${avatarSVG(ch(),mood)}</div><span>${lastLine}</span></div>`:'')+S.res+nextYk3()+reviewHTML3()+`<button class="btn" id="bNext">${S.phase==='over'?'結果を見る':'次の局へ'}</button>`;$('#res').classList.add('on');if(S.net){NET.done=NET.hn;netPub();}$('#bNext').onclick=async()=>{se('tap');if(S.net&&!(await netWaitDone()))return;S.res=null;$('#res').classList.remove('on');if(S.phase==='over')showFinal();else run(startHand());};}
 function showFinal(){clearSave();const [a,b]=S.scores,c=ch(),w=a>b?'あなたの勝ち！':a<b?NAME[1]+'の勝ち':'引き分け';const L=c.L[a>=b?'end_l':'end_w'],ln=S.net?'対戦ありがとうございました！':L[Math.floor(rnd()*L.length)];STATS.games++;if(a>b)STATS.win++;else if(a<b)STATS.lose++;else STATS.draw++;saveStats();
  document.body.classList.remove('super','ultra');bgmMode('n');
  $('#resBox').innerHTML=`<div class="rsay"><div class="av">${avatarSVG(c,a>=b?'sad':'smile')}</div><span>${ln}</span></div><div class="big" style="color:var(--gold)">終局</div><div class="tot">${w}</div><div class="mv"><span>あなた <b>${a.toLocaleString()}</b></span><span>${NAME[1]} <b>${b.toLocaleString()}</b></span></div><button class="btn" id="bAgain">もう一度</button><button class="btn sub" id="bTop">タイトルへ</button>`;
- $('#res').classList.add('on');$('#bAgain').onclick=()=>{$('#res').classList.remove('on');run(newGame());};$('#bTop').onclick=()=>toTitle('');if(S.net)$('#bAgain').style.display='none';finalExtra3(a,b);loveEnd3(a,b);document.body.classList.remove('fever','ren3');lampOff3();}
+ $('#res').classList.add('on');$('#bAgain').onclick=()=>{$('#res').classList.remove('on');run(newGame());};$('#bTop').onclick=()=>toTitle('');if(S.net)$('#bAgain').style.display='none';finalExtra3(a,b);loveEnd3(a,b);if(a>b)misAdd3(['gwin']);document.body.classList.remove('fever','ren3','tengoku');renBadge3(0);lampOff3();}
 // ---------- 表示
 function meldHTML(m){const ts=m.tiles;
  if(m.t==='an')return backHTML()+tileHTML(ts[1])+tileHTML(ts[2])+backHTML();
@@ -1176,6 +1213,7 @@ function loop3(now){
  const bc=document.body.classList,fc=felt3.material.color;
  if(bc.contains('ultra'))fc.setHSL((now/3000)%1,.75,.5);
  else if(bc.contains('super')){const p=.5+.5*Math.sin(now/220);fc.setRGB(.7+.25*p,.06,.09)}
+ else if(bc.contains('tengoku'))fc.setHSL((now/2500)%1,.8,.5);
  else if(bc.contains('fever')){const p=.5+.5*Math.sin(now/300);fc.setHSL(.12,.85,.38+.08*p)}
  else fc.setHex(FELT3[ST.chara]??0x1e9a50);
  if(camBase){if(shake3>0){shake3-=dt;const a=shake3*.5;camera.position.set(camBase.p.x+(Math.random()-.5)*a,camBase.p.y+(Math.random()-.5)*a,camBase.p.z)}else camera.position.copy(camBase.p);camera.lookAt(camBase.t)}
@@ -1343,7 +1381,7 @@ const syncM=()=>{$('#mAuto').textContent='オート：'+(autoT?'オン':'オフ'
 $('#mAuto').onclick=()=>{$('#bAuto').click();syncM();};
 $('#mBgm2').onclick=()=>{$('#bBgm').click();syncM();};
 $('#mFull').onclick=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;let ok=false;try{const p=f&&f.call(d);ok=!!f;if(p&&p.catch)p.catch(()=>banner('この画面では全画面にできません'));}catch(e){}if(!ok)banner('この画面では全画面にできません');};
-function toTitle(msg){netLeave3();stpStop3();lampOff3();document.body.classList.remove('fever','ren3');$('#cut').classList.remove('on');GEN++;paused=false;S=null;clear3();sel=null;ui='';$$('.ov').forEach(o=>o.classList.remove('on'));$('#flash').classList.remove('on');document.body.classList.remove('super','ultra');bgmMode('n');$('#title').classList.add('on');$('#msg').textContent=msg;$('#bCont').disabled=!loadSave();segs();titleExtra3();}
+function toTitle(msg){netLeave3();stpStop3();lampOff3();document.body.classList.remove('fever','ren3','tengoku');renBadge3(0);setTimeout(loginChk3,500);$('#cut').classList.remove('on');GEN++;paused=false;S=null;clear3();sel=null;ui='';$$('.ov').forEach(o=>o.classList.remove('on'));$('#flash').classList.remove('on');document.body.classList.remove('super','ultra');bgmMode('n');$('#title').classList.add('on');$('#msg').textContent=msg;$('#bCont').disabled=!loadSave();segs();titleExtra3();}
 $('#bCont').onclick=()=>{const s=loadSave();if(!s)return;se('tap');GEN++;paused=false;S=s;S.riichiPending=false;ui='';$('#title').classList.remove('on');
  setMood();setFace('n');render();
  if(S.phase==='p_turn'){if(S.drawn!=null)afterPlayerDraw();else render();}
@@ -1403,7 +1441,7 @@ function dailyWall3(){let s=(today3()*2654435761)>>>0;const r=()=>{s=(s+0x6D2B79
  const w=[],aka=AKA();let id=0;for(let k=0;k<34;k++)for(let c=0;c<4;c++)w.push({id:id++,k,r:aka&&c===0&&(k===4||k===13||k===22)});
  for(let i=w.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[w[i],w[j]]=[w[j],w[i]];}return w;}
 function dailyRec3(){try{const r=JSON.parse(localStorage.getItem('mj2p-daily')||'{}');return r.day===today3()?r:null}catch(e){return null}}
-const ACH3=[['first','初和了',s=>s.agari>=1],['win1','初勝利',s=>s.win>=1],['mangan','満貫達成',s=>s.best>=8000],['yakuman','役満達成',s=>Object.keys(s.ykm||{}).length>0],['st3','3連勝',s=>(s.maxStreak||0)>=3],['st10','10連勝',s=>(s.maxStreak||0)>=10],['games10','常連さん（10対局）',s=>s.games>=10],['all5','全員撃破',s=>[0,1,2,3,4].every(i=>(s.beat||{})[i])],['story','麻雀天国の主',s=>!!s.storyClear],['daily','今日の一局',s=>(s.daily||0)>=1],['ykall','役満コンプリート',s=>YML.every(n=>(s.ykm||{})[n])],['love','好感度MAX',s=>Object.values(s.love||{}).some(v=>v>=30)],['fever','フィーバー突入',s=>!!s.fever]];
+const ACH3=[['first','初和了',s=>s.agari>=1],['win1','初勝利',s=>s.win>=1],['mangan','満貫達成',s=>s.best>=8000],['yakuman','役満達成',s=>Object.keys(s.ykm||{}).length>0],['st3','3連勝',s=>(s.maxStreak||0)>=3],['st10','10連勝',s=>(s.maxStreak||0)>=10],['games10','常連さん（10対局）',s=>s.games>=10],['all5','全員撃破',s=>[0,1,2,3,4].every(i=>(s.beat||{})[i])],['story','麻雀天国の主',s=>!!s.storyClear],['daily','今日の一局',s=>(s.daily||0)>=1],['ykall','役満コンプリート',s=>YML.every(n=>(s.ykm||{})[n])],['love','好感度MAX',s=>Object.values(s.love||{}).some(v=>v>=30)],['fever','フィーバー突入',s=>!!s.fever],['tengoku','天国モード',s=>!!s.tengoku],['mission','ミッション達人',s=>(s.misDays||0)>=1]];
 function ach3(){STATS.ach=STATS.ach||{};const got=[];for(const [id,name,f] of ACH3)if(!STATS.ach[id]&&f(STATS)){STATS.ach[id]=1;got.push(name)}
  if(got.length){saveStats();setTimeout(()=>banner('称号獲得：'+got.join('・')),700)}}
 function titlesHTML3(){const a=STATS.ach||{};return `<h3>称号　${ACH3.filter(x=>a[x[0]]).length} / ${ACH3.length}</h3><div class="yc">${ACH3.map(([id,n])=>`<span class="${a[id]?'got':''}">${n}</span>`).join('')}</div>`;}
@@ -1419,11 +1457,11 @@ function finalExtra3(a,b){const win=a>b;STATS.streak=win?(STATS.streak||0)+1:0;S
  if(S.ykm){const n=S.ykWins||0;let best=0;try{best=+(localStorage.getItem('mj2p-ykbest')||0)}catch(e){}if(n>best){best=n;try{localStorage.setItem('mj2p-ykbest',String(n))}catch(e){}}
   extra+=`<div class="tot">役満モード：役満 ${n} 回</div><div class="tip" style="text-align:center">これまでの最高 ${best} 回</div>`;$('#bAgain').textContent='もう一度役満モード';}
  saveStats();if(extra)$('#resBox').insertAdjacentHTML('afterbegin',extra);ach3();}
-const SKIN3=[['白','normal',()=>true,'最初から'],['金','gold',()=>STATS.win>=1,'1勝で解放'],['黒','black',()=>STATS.win>=3,'3勝で解放'],['透明','crystal',()=>STATS.win>=5||STORY.stage>=3,'5勝かストーリー3人目で解放']];
-function applySkin3(){if(!R3||!R3.mb)return;const i=SKIN3[ST.skin||0]&&SKIN3[ST.skin||0][2]()?ST.skin||0:0,sk=SKIN3[i][1],base={normal:0xffffff,gold:0xffcf55,black:0x585858,crystal:0xc4ecff}[sk];
+const SKIN3=[['白','normal',()=>true,'最初から'],['金','gold',()=>STATS.win>=1,'1勝で解放'],['黒','black',()=>STATS.win>=3,'3勝で解放'],['透明','crystal',()=>STATS.win>=5||STORY.stage>=3,'5勝かストーリー3人目で解放'],['桜','sakura',()=>loginGet3().skin,'ログインボーナス7日目で解放']];
+function applySkin3(){if(!R3||!R3.mb)return;const i=SKIN3[ST.skin||0]&&SKIN3[ST.skin||0][2]()?ST.skin||0:0,sk=SKIN3[i][1],base={normal:0xffffff,gold:0xffcf55,black:0x585858,crystal:0xc4ecff,sakura:0xffbfd6}[sk];
  R3.mb.forEach((m,j)=>{m.color.setHex(base);if(j===1)m.color.multiplyScalar(.4);m.metalness=sk==='gold'?.55:sk==='black'?.25:0;m.roughness=sk==='gold'?.22:.3;m.transparent=sk==='crystal';m.opacity=sk==='crystal'?.5:1;m.needsUpdate=true;});}
 function titleExtra3(){const ss=$('#skinSeg');if(ss)ss.innerHTML=SKIN3.map(([n,,ok,how],i)=>`<button data-s="${i}" class="${(ST.skin||0)===i?'on':''}" ${ok()?'':'disabled'} title="${how}">${n}</button>`).join('');
- const si=$('#storyInfo');if(si){const st=STORY.stage,rec=dailyRec3();si.innerHTML=(st>=6?'ストーリー制覇済み！':`ストーリー：${st+1}人目 ${CH[ORDER3[st]].name}（全6人）`)+(rec?`　今日の一局 最高 ${rec.best>=0?'+':''}${rec.best.toLocaleString()}点`:'');}}
+ const si=$('#storyInfo');if(si){const st=STORY.stage,rec=dailyRec3();si.innerHTML=(st>=6?'ストーリー制覇済み！':`ストーリー：${st+1}人目 ${CH[ORDER3[st]].name}（全6人）`)+(rec?`　今日の一局 最高 ${rec.best>=0?'+':''}${rec.best.toLocaleString()}点`:'')+misLine3();}}
 $('#skinSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;ST.skin=+b.dataset.s;saveSet();applySkin3();titleExtra3();se('tap');});
 // 最初のタップと対局開始時に自動で全画面にする（ブラウザはタップなしでは全画面にできない）
 let fsTried3=false;
@@ -1571,7 +1609,7 @@ const LAMPC3={blue:['#3aa0ff','青'],green:['#2bd96b','緑'],red:['#ff2a3a','赤
 function lampPick3(sup,ult,qq){if(S.net||S.daily)return null;const fv=document.body.classList.contains('fever')?2:1;
  if(ult)return 'rainbow';if(qq)return null;
  if(sup){const r=rnd();return r<.35?'red':r<.6?'rainbow':r<.8?'green':null;}
- const r=rnd();if(r<.008*fv)return 'rainbow';if(r<.038*fv)return 'red';if(r<.078*fv)return 'green';if(r<.14*fv)return 'blue';return null;}
+ const r=rnd();if(document.body.classList.contains('tengoku'))return r<.1?'rainbow':r<.4?'red':r<.7?'green':'blue';if(r<.006*fv)return 'rainbow';if(r<.03*fv)return 'red';if(r<.063*fv)return 'green';if(r<.105*fv)return 'blue';return null;}
 async function lampShow3(c){const l=$('#lamp'),[col,nm]=LAMPC3[c];l.style.setProperty('--lc',col);l.className=c+' on';
  if(ST.se&&AU.ctx){const t=AU.ctx.currentTime+.02,sc={blue:[0,7],green:[0,4,7],red:[0,4,7,12],rainbow:[0,4,7,12,16,19,24]}[c];sc.forEach((n,i)=>tone(mf(79+n),t+i*.09,.5,'triangle',.16,AU.s));}
  if(c==='rainbow'){banner('虹色予告！！');vib([60,40,60,40,120]);}else if(c==='red')vib(80);
@@ -1583,7 +1621,7 @@ function feverChk3(){const b=document.body.classList,r=S.dealer===0?(S.ren0||0):
  const fv=r>=5,r3=r>=3;b.toggle('fever',fv);b.toggle('ren3',r3&&!fv);
  if(fv){if(r===5){banner('5連チャン！フィーバー突入！');confetti3(120);STATS.fever=1;saveStats();ach3();}else banner(r+'連チャン！フィーバー継続中');}
  else if(r3)banner(r+'連チャン！BGMチェンジ');
- if(r3&&!S.sup&&!S.ultra)bgmMode('f');}
+ if(r3&&!S.sup&&!S.ultra)bgmMode('f');renFx3(r);}
 // ---- 好感度
 const LOVEN3=[3,9,18,30];
 const LOVE3=[
@@ -1658,12 +1696,12 @@ function learnHTML3(tab){
  <h3>⑤ 和了りかた</h3><p>自分でひいて和了＝<b>ツモ</b>。相手がすてた牌で和了＝<b>ロン</b>。和了るには<b>役</b>が1つ以上必要です（ドラだけではダメ）。</p>
  <h3>⑥ 鳴き</h3><p>相手の捨て牌をもらうこと。<b>ポン</b>＝刻子、<b>チー</b>＝順子、<b>カン</b>＝同じ牌4枚。鳴くと使えない役（リーチ・平和など）があります。</p>
  <h3>⑦ よく出る言葉</h3><p><b>リーチ</b>：鳴かずにテンパイしたら宣言できる役。<br><b>フリテン</b>：自分の捨て牌で和了れる形だとロンできない。<br><b>ドラ</b>：持っていると1翻アップのボーナス牌。表示牌の次の牌がドラ。<br><b>裏ドラ</b>：リーチで和了ると、ドラの下の牌もめくれる。<br><b>赤ドラ</b>：赤い5も1枚1翻。</p>
- <h3>⑧ 初心者のコツ</h3><p>・まずは<b>リーチ</b>と<b>タンヤオ</b>（2〜8だけ）を狙おう<br>・白發中を2枚持ったら大事にしてポンしよう<br>・<b>金色に光る牌</b>がおすすめの捨て牌です<br>・卓のふちが光るのは<b>予告ランプ</b>。青＜緑＜赤＜虹の順にアツい！</p>`;
+ <h3>⑧ 初心者のコツ</h3><p>・まずは<b>リーチ</b>と<b>タンヤオ</b>（2〜8だけ）を狙おう<br>・白發中を2枚持ったら大事にしてポンしよう<br>・<b>金色に光る牌</b>がおすすめの捨て牌です<br>・卓のふちが光るのは<b>予告ランプ</b>。青＜緑＜赤＜虹の順にアツい！<br>・STEPが4まで進んだり、擬似連が×3になったら激アツ！</p>`;
  else if(tab==='yaku')h+=`<p class="tip">★が少ないほど作りやすい役です。「門前」は鳴かないときだけの役。</p>`+YK3.map(([n,han,c,how,ks,d])=>`<div class="yki"><div class="ykh"><b>${n}</b><span class="han">${han}</span>${c?`<small>${c}</small>`:''}${star3(d)}${(STATS.yaku||{})[n]?'<span class="gotm">和了済</span>':''}</div><p>${how}</p>${yRow3(ks)}</div>`).join('');
  else if(tab==='ykm')h+=`<p class="tip">役満は32000点（親は48000点）！ 和了ると「役満図鑑」に登録されます。</p>`+YKL3.map(([n,how,fx])=>`<div class="yki"><div class="ykh"><b>${n}</b><span class="han">役満</span>${(STATS.ykm||{})[n]?'<span class="gotm">和了済</span>':''}</div><p>${how}</p>${yRow3((YKFX3[fx]||{}).k||[])}</div>`).join('')+`<button class="btn sub" id="lZk">役満図鑑を見る</button>`;
- else h+=`<h3>点数のめやす（子）</h3><table class="ptb"><tr><td>1翻</td><td>1000点前後</td></tr><tr><td>2翻</td><td>2000点前後</td></tr><tr><td>3翻</td><td>3900点前後</td></tr><tr><td>4翻</td><td>7700〜8000点</td></tr><tr><td>5翻</td><td>満貫 8000点</td></tr><tr><td>6〜7翻</td><td>跳満 12000点</td></tr><tr><td>8〜10翻</td><td>倍満 16000点</td></tr><tr><td>11〜12翻</td><td>三倍満 24000点</td></tr><tr><td>13翻〜/役満</td><td>役満 32000点</td></tr></table><p>親は子の<b>1.5倍</b>もらえます。親が和了ると続けて親（連チャン）。<br>3連チャンでBGMが変わり、<b>5連チャンでフィーバー</b>！</p><p>翻（ハン）は役の強さ、符（フ）は手の形のこまかい点数です。むずかしい計算はゲームが全部やってくれるので、まずは翻を覚えればOK！</p>`;
+ else h+=`<h3>点数のめやす（子）</h3><table class="ptb"><tr><td>1翻</td><td>1000点前後</td></tr><tr><td>2翻</td><td>2000点前後</td></tr><tr><td>3翻</td><td>3900点前後</td></tr><tr><td>4翻</td><td>7700〜8000点</td></tr><tr><td>5翻</td><td>満貫 8000点</td></tr><tr><td>6〜7翻</td><td>跳満 12000点</td></tr><tr><td>8〜10翻</td><td>倍満 16000点</td></tr><tr><td>11〜12翻</td><td>三倍満 24000点</td></tr><tr><td>13翻〜/役満</td><td>役満 32000点</td></tr></table><p>親は子の<b>1.5倍</b>もらえます。親が和了ると続けて親（連チャン）。<br>3連チャンでBGMが変わり、<b>5連チャンでフィーバー</b>、<b>7連チャンで天国モード</b>！</p><p>翻（ハン）は役の強さ、符（フ）は手の形のこまかい点数です。むずかしい計算はゲームが全部やってくれるので、まずは翻を覚えればOK！</p>`;
  return h+`</div><button class="btn" id="lClose">閉じる</button>`;}
-function showLearn3(tab){$('#learnBox').innerHTML=learnHTML3(tab||'basic');$('#learn').classList.add('on');$('#learnBox').scrollTop=0;}
+function showLearn3(tab){$('#learnBox').innerHTML=furi3(learnHTML3(tab||'basic'));$('#learn').classList.add('on');$('#learnBox').scrollTop=0;}
 $('#learn').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){se('tap');showLearn3(t.dataset.t);return;}if(e.target.closest('#lClose')){se('tap');$('#learn').classList.remove('on');}if(e.target.closest('#lZk')){se('tap');$('#learn').classList.remove('on');showZukan3();}});
 // ---- 役満図鑑
 function showZukan3(){const o=STATS.ykm||{},got=YML.filter(n=>o[n]).length;
@@ -1674,13 +1712,78 @@ $('#bZukan').onclick=$('#mZukan').onclick=()=>{se('tap');showZukan3();};
 // ---- 結果画面の役をタップで説明
 function yakuInfo3(n){n=n.replace(/^(役牌|場風|自風) .*/,'役牌');const a=YK3.find(x=>x[0]===n);if(a)return a[3];const b=YKL3.find(x=>x[0]===n);if(b)return b[1];
  if(n==='ドラ')return 'ドラ表示牌の次の牌。1枚につき1翻アップ。';if(n==='赤ドラ')return '赤い5の牌。1枚につき1翻アップ。';if(n==='裏ドラ')return 'リーチで和了ったときにめくれるドラ。';return '';}
-$('#res').addEventListener('click',e=>{const td=e.target.closest('.yk td:first-child');if(!td)return;const s=yakuInfo3(td.textContent.trim());if(!s)return;const y=$('#ytip');y.innerHTML=`<b>${td.textContent}</b><br>${s}`;y.classList.remove('on');void y.offsetWidth;y.classList.add('on');});
+$('#res').addEventListener('click',e=>{const td=e.target.closest('.yk td:first-child');if(!td)return;const s=yakuInfo3(td.textContent.trim());if(!s)return;const y=$('#ytip');y.innerHTML=furi3(`<b>${td.textContent}</b><br>${s}`);y.classList.remove('on');void y.offsetWidth;y.classList.add('on');});
+
+
+// ===================== 予告・連チャン・ログボ・ミッション =====================
+// ---- 読み仮名
+const FURI3=[['門前清自摸和','メンゼンツモ'],['混全帯幺九','チャンタ'],['純全帯幺九','ジュンチャン'],['国士無双','コクシムソウ'],['九蓮宝燈','チューレンポートー'],['嶺上開花','リンシャンカイホウ'],['海底摸月','ハイテイ'],['河底撈魚','ホウテイ'],['三色同順','サンショク'],['三色同刻','サンショクドーコー'],['一気通貫','イッツー'],['東南西北','トンナンシャーペー'],['四暗刻','スーアンコー'],['三暗刻','サンアンコー'],['四槓子','スーカンツ'],['三槓子','サンカンツ'],['断幺九','タンヤオ'],['一盃口','イーペーコー'],['二盃口','リャンペーコー'],['七対子','チートイツ'],['対々和','トイトイ'],['小三元','ショウサンゲン'],['大三元','ダイサンゲン'],['混老頭','ホンロートー'],['清老頭','チンロートー'],['混一色','ホンイツ'],['清一色','チンイツ'],['字一色','ツーイーソー'],['緑一色','リューイーソー'],['小四喜','ショウスーシー'],['大四喜','ダイスーシー'],['三倍満','サンバイマン'],['嶺上牌','リンシャンハイ'],['十三面','ジューサンメン'],['流し満貫','ながしマンガン'],['白・發・中','ハク・ハツ・チュン'],['白發中','ハクハツチュン'],
+ ['麻雀','マージャン'],['和了','あがり'],['面子','メンツ'],['雀頭','ジャントウ'],['順子','シュンツ'],['刻子','コーツ'],['槓子','カンツ'],['対子','トイツ'],['萬子','マンズ'],['筒子','ピンズ'],['索子','ソーズ'],['字牌','ジハイ'],['数牌','シューパイ'],['役牌','ヤクハイ'],['場風','バカゼ'],['自風','ジカゼ'],['門前','メンゼン'],['立直','リーチ'],['一発','イッパツ'],['平和','ピンフ'],['槍槓','チャンカン'],['満貫','マンガン'],['跳満','ハネマン'],['倍満','バイマン'],['役満','ヤクマン'],['単騎','タンキ'],['天和','テンホー'],['地和','チーホー'],['純正','ジュンセイ'],['両面','リャンメン'],['加槓','カカン'],['配牌','ハイパイ'],['翻','ハン'],['符','フ'],['牌','パイ'],['親','おや']];
+const FURIRE3=new RegExp(FURI3.map(x=>x[0].replace(/[・]/g,'\\$&')).join('|'),'g'),FURIM3=Object.fromEntries(FURI3);
+function furi3(html){return html.split(/(<svg[\s\S]*?<\/svg>|<rt>[\s\S]*?<\/rt>|<[^>]+>)/).map((seg,i)=>i%2?seg:seg.replace(FURIRE3,w=>`<ruby>${w}<rt>${FURIM3[w]}</rt></ruby>`)).join('');}
+// ---- ステップアップ予告・擬似連
+function yokokuPick3(sup){if(S.net||S.daily)return null;const r=rnd();
+ if(sup){if(r<.12)return{t:'step',n:2};if(r<.3)return{t:'step',n:3};if(r<.55)return{t:'step',n:4};if(r<.67)return{t:'gj',n:2};if(r<.85)return{t:'gj',n:3};return null;}
+ if(r<.03)return{t:'step',n:1};if(r<.042)return{t:'step',n:2};if(r<.047)return{t:'step',n:3,good:1};if(r<.057)return{t:'gj',n:2};if(r<.06)return{t:'gj',n:3,good:1};return null;}
+async function stepShow3(n){const o=$('#stepfx'),C=['#ffffff','#3aa0ff','#ff2a3a','#ffd84a'],T=['STEP 1','STEP 2','STEP 3','STEP 4'],W=['','チャンス','アツい！','激アツ！！'];
+ for(let i=0;i<n;i++){o.style.setProperty('--sc',C[i]);o.innerHTML=`<div class="sp">${T[i]}</div><div class="sw">${W[i]}</div><div class="sb">${[0,1,2,3].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div>`;
+  o.className='';void o.offsetWidth;o.className='on s'+(i+1);
+  if(ST.se&&AU.ctx){const t=AU.ctx.currentTime+.02;tone(mf(67+i*4),t,.3,'square',.12,AU.s);tone(mf(79+i*4),t+.08,.35,'triangle',.12,AU.s);}
+  if(i===3)vib([60,40,140]);await wait(i===n-1?850:620);}
+ o.className='';}
+async function gjShow3(n){const o=$('#gjfx');
+ for(let i=2;i<=n;i++){o.innerHTML=`<div class="gd">ドン！</div><div class="gx">擬似連 ×${i}</div>`;o.className='';void o.offsetWidth;o.className='on x'+i;shake3=.35+i*.1;
+  if(ST.se&&AU.ctx){const t=AU.ctx.currentTime+.02;tone(90,t,.35,'sine',.5,AU.s,30);nz(t,.12,.4,900,AU.s);tone(mf(60+i*5),t+.1,.4,'square',.1,AU.s);}
+  if(S&&S.hands){render();}vib(i===3?[80,40,160]:80);await wait(900);}
+ o.className='';}
+// ---- 次回予告
+function nextYk3(){if(!S||S.net||S.daily||S.phase==='over')return '';
+ if(S.superLeft>0)return '<div class="nxt">次回もスーパーリーチ！</div>';
+ if(rnd()<1/25){const hit=rnd()<.6;if(hit)S.forceSup=true;return '<div class="nxt">次回、スーパーリーチ!?</div>';}return '';}
+// ---- 連チャン演出
+const PANIC3=[['ちょ、ちょっと待ってください〜！','もう親を流させて…！'],['むぅ…止まらんのう','そろそろ止めんといかんな'],['…調子に乗らないで','その連チャン、ここで終わりよ'],['え〜っ、また〜!?','ストップストップ〜！'],['レンチャン、ケイカイレベル上昇。','ケイサンガイ…ケイサンガイ…'],['ほう…天国に愛されているのね','面白い。でも次は止めるわ']];
+function renBadge3(r){const b=$('#renB');if(!b)return;if(r<2){b.className='';b.textContent='';return;}
+ b.textContent=r+'連';b.className='on '+(r>=7?'r7':r>=5?'r5':r>=4?'r4':'r2');}
+function renFx3(r){const b=document.body.classList;b.toggle('tengoku',r>=7);
+ if(r>=2){const p=$('#renPop');p.innerHTML=`<b>${r}</b><span>連チャン</span>`;p.className='';void p.offsetWidth;p.className='on '+(r>=7?'r7':r>=5?'r5':r>=4?'r4':'r2');
+  if(ST.se&&AU.ctx){const t=AU.ctx.currentTime+.02;for(let i=0;i<Math.min(r,8);i++)tone(mf(72+i*2),t+i*.06,.2,'triangle',.12,AU.s);}}
+ if(r===7){setTimeout(()=>banner('天国モード突入！！'),1700);confetti3(200);STATS.tengoku=1;saveStats();ach3();}
+ if(r>=2&&!S.net){const i=Math.max(0,Math.min(5,ST.chara)),L=PANIC3[i];setTimeout(()=>{if(S&&S.hands)cutIn3(L[Math.floor(rnd()*L.length)],'shock',1.9);},r>=3?1500:300);}
+ renBadge3(r);}
+// ---- ログインボーナス・今日のミッション
+const MIS3=[['riichi','リーチで和了る',2],['tsumo','ツモで和了る',2],['tanyao','タンヤオで和了る',1],['yakuhai','役牌で和了る',1],['mangan','満貫以上で和了る',1],['ura','裏ドラをのせて和了る',1],['naki','ポンかチーをして和了る',1],['agari','3回和了る',3],['gwin','対局に勝つ',1],['pinfu','平和で和了る',1],['dora','ドラを3枚以上のせて和了る',1],['honitsu','混一色か清一色で和了る',1]];
+const LK3='mj2p-login',MK3='mj2p-mis';
+function today3b(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function misToday3(){let m=null;try{m=JSON.parse(localStorage.getItem(MK3)||'null')}catch(e){}const day=today3b();
+ if(!m||m.day!==day){let h=0;for(const c of day)h=(h*31+c.charCodeAt(0))>>>0;const pool=MIS3.map((x,i)=>i),pick=[];while(pick.length<3){h=(h*1103515245+12345)>>>0;const j=h%pool.length;pick.push(pool.splice(j,1)[0]);}
+  m={day,ids:pick.map(i=>MIS3[i][0]),prog:{},done:{},all:false};try{localStorage.setItem(MK3,JSON.stringify(m))}catch(e){}}
+ return m;}
+function misSave3(m){try{localStorage.setItem(MK3,JSON.stringify(m))}catch(e){}}
+function misAdd3(keys){const m=misToday3();let got=[];for(const id of m.ids){if(!keys.includes(id)||m.done[id])continue;const def=MIS3.find(x=>x[0]===id);m.prog[id]=(m.prog[id]|0)+1;if(m.prog[id]>=def[2]){m.done[id]=1;got.push(def[1]);}}
+ if(got.length){if(!m.all&&m.ids.every(id=>m.done[id])){m.all=true;STATS.misDays=(STATS.misDays||0)+1;saveStats();setTimeout(()=>{banner('今日のミッション全部クリア！');confetti3(100);ach3();},2600);}
+  misSave3(m);setTimeout(()=>banner('ミッション達成：'+got.join('・')),1400);}else misSave3(m);}
+function misWin3(r,p,tsumo){if(p!==0||!r)return;const n=r.list.map(x=>x[0]),k=['agari'];
+ if(n.includes('立直')||n.includes('ダブル立直'))k.push('riichi');if(tsumo)k.push('tsumo');if(n.includes('断幺九'))k.push('tanyao');if(n.some(x=>/^役牌|^場風|^自風/.test(x)))k.push('yakuhai');
+ if(r.yakuman||r.han>=5)k.push('mangan');if(n.includes('裏ドラ'))k.push('ura');if(S.melds[0].some(m=>m.t!=='an'))k.push('naki');if(n.includes('平和'))k.push('pinfu');
+ const d=r.list.filter(x=>/ドラ/.test(x[0])).reduce((a,x)=>a+(+x[1]||0),0);if(d>=3)k.push('dora');if(n.includes('混一色')||n.includes('清一色'))k.push('honitsu');misAdd3(k);}
+function misHTML3(){const m=misToday3();return `<h3>今日のミッション</h3><div class="mis">${m.ids.map(id=>{const d=MIS3.find(x=>x[0]===id),p=Math.min(d[2],m.prog[id]|0);return `<div class="mi ${m.done[id]?'ok':''}"><span>${m.done[id]?'✅':'⬜'} ${d[1]}</span><small>${p}/${d[2]}</small></div>`;}).join('')}</div>${m.all?'<div class="tip" style="text-align:center;color:#ffd84a">全部クリア！また明日ね</div>':''}`;}
+function loginGet3(){let l=null;try{l=JSON.parse(localStorage.getItem(LK3)||'null')}catch(e){}return l||{last:'',n:0,total:0,skin:false};}
+function loginHTML3(l,fresh){const n=l.n;return `<h2>${fresh?'ログインボーナス':'スタンプカード'}</h2><div class="tip" style="text-align:center">${fresh?`今日のハンコをおしました！（通算${l.total}日目）`:'1日1回ハンコがたまります'}</div><div class="card7">${[1,2,3,4,5,6,7].map(i=>`<div class="d ${i<=n?'got':''} ${fresh&&i===n?'new':''}">${i<=n?'<b>和</b>':i===7?'🎁':i}<small>${i}日目</small></div>`).join('')}</div><div class="tip" style="text-align:center">7日たまると特別な牌のデザイン「桜」がもらえます${l.skin?'（もらい済み）':''}</div>${misHTML3()}<button class="btn" id="lgClose">OK</button>`;}
+function loginChk3(){const l=loginGet3(),day=today3b();if(l.last===day)return;l.last=day;l.total=(l.total|0)+1;l.n=(l.n%7)+1;let gift='';
+ if(l.n===7){if(!l.skin){l.skin=true;gift='牌のデザイン「桜」をもらいました！';}else{STATS.love=STATS.love||{};for(let i=0;i<6;i++)STATS.love[i]=(STATS.love[i]|0)+2;saveStats();gift='全員の好感度が少しアップ！';}}
+ try{localStorage.setItem(LK3,JSON.stringify(l))}catch(e){}
+ $('#lgBox').innerHTML=loginHTML3(l,true)+(gift?`<div class="tot" style="color:#ffd84a">${gift}</div>`:'');$('#lgv').classList.add('on');if(ST.se&&AU.ctx)[0,4,7,12].forEach((m,i)=>tone(mf(72+m),AU.ctx.currentTime+i*.08,.4,'triangle',.15,AU.s));
+ $('#lgClose').onclick=()=>{se('tap');$('#lgv').classList.remove('on');titleExtra3();};}
+$('#lgv').addEventListener('click',e=>{if(e.target.closest('#lgClose')){$('#lgv').classList.remove('on');titleExtra3();}});
+function misLine3(){const m=misToday3(),d=m.ids.filter(id=>m.done[id]).length;return `<button class="mline" id="bMis">今日のミッション ${d}/3${m.all?' ✅':''}　スタンプ ${loginGet3().n}/7</button>`;}
+document.addEventListener('click',e=>{if(e.target.closest('#bMis')){se('tap');$('#lgBox').innerHTML=loginHTML3(loginGet3(),false);$('#lgv').classList.add('on');}});
 
 applyT3();
 try{init3D();}catch(e){console.warn('3D init failed',e);R3=null;}
 applyTbl3(false);
 try{applySkin3();}catch(e){}
 toTitle('');
+setTimeout(loginChk3,800);
 if(!R3){let seen=false;try{seen=localStorage.getItem('mj2p-flatmsg')==='1';localStorage.setItem('mj2p-flatmsg','1');}catch(e){}if(!seen)$('#msg').textContent='3Dが使えないため平面で表示しています（設定の「卓の表示」で切り替えできます）';}
 }
 </script>
