@@ -53,6 +53,16 @@ body.flat .t svg{filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
 @keyframes rpA{0%{opacity:0;transform:scale(2.4)}15%{opacity:1;transform:scale(.95)}25%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 body.tengoku.tbl2d #flat{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0ff,#9a2bff,#ff1f5a);background-size:400% 400%;animation:rainbow 3s linear infinite}
 body.tengoku #app::after{content:'天国モード';position:fixed;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:12;font-weight:900;font-size:13px;letter-spacing:2px;padding:2px 12px;border-radius:10px;pointer-events:none;animation:lampB .5s infinite alternate;background:linear-gradient(90deg,#ff1f5a,#ffb300,#2bd96b,#16a0ff,#9a2bff);color:#fff;text-shadow:0 1px 0 #000}
+.ltab{flex-wrap:wrap}.ltab button{flex:1 0 22%}
+.qzb{display:block;width:100%;text-align:left;margin:6px 0;padding:12px 10px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:15px;line-height:1.7}.qzb.ok{background:#1f7a3a;border-color:#7cf0a0}.qzb.ng{background:#8a1f2b;border-color:#ff8a96}
+.qzr{font-size:20px;margin:6px 0}.qzr b{font-size:44px;color:#ffd84a}
+@keyframes tgAura{0%,100%{box-shadow:inset 0 0 24px rgba(255,215,0,.55),inset 0 0 60px rgba(255,170,0,.25)}50%{box-shadow:inset 0 0 46px rgba(255,235,59,.9),inset 0 0 90px rgba(255,152,0,.45)}}
+@keyframes tgPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}
+#tgAura{display:none;position:fixed;inset:0;z-index:11;pointer-events:none;border:2px solid rgba(255,215,0,.8);animation:tgAura 1.8s infinite ease-in-out}body.tengoku #tgAura{display:block}
+#tgCut{position:fixed;top:45%;left:50%;z-index:44;pointer-events:none;display:none;min-width:260px;max-width:90vw;padding:18px 22px;text-align:center;color:#fff;background:radial-gradient(circle,#ff8f00 0%,#b71c1c 85%);border:3px solid #ffe082;border-radius:18px;box-shadow:0 0 35px rgba(255,215,0,.95)}
+#tgCut.show{display:block;animation:tgPop 2.6s forwards ease-out}#tgCut .t{font-size:clamp(18px,5.6vw,24px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff59d;text-shadow:0 2px 6px rgba(0,0,0,.8)}#tgCut .s{margin-top:6px;font-size:15px;font-weight:700}
+body.tengoku[data-tg="2"] #app::after{content:'超天国モード';background:linear-gradient(90deg,#ffe082,#ffb300,#ff6f00);color:#3e2723;text-shadow:none}
+body.tengoku[data-tg="3"] #app::after{content:'神域天国モード';background:linear-gradient(90deg,#fff59d,#ff1f5a,#9a2bff,#16a0ff,#fff59d);color:#fff}
 #lgv{z-index:42}#lgv .box{max-height:92dvh;overflow:auto}
 .card7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
 .card7 .d{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);font-weight:900;font-size:16px}
@@ -975,7 +985,7 @@ function showRes(){$('#resBox').innerHTML=(lastLine?`<div class="rsay"><div clas
 function showFinal(){clearSave();const [a,b]=S.scores,c=ch(),w=a>b?'あなたの勝ち！':a<b?NAME[1]+'の勝ち':'引き分け';const L=c.L[a>=b?'end_l':'end_w'],ln=S.net?'対戦ありがとうございました！':L[Math.floor(rnd()*L.length)];STATS.games++;if(a>b)STATS.win++;else if(a<b)STATS.lose++;else STATS.draw++;saveStats();
  document.body.classList.remove('super','ultra');bgmMode('n');
  $('#resBox').innerHTML=`<div class="rsay"><div class="av">${avatarSVG(c,a>=b?'sad':'smile')}</div><span>${ln}</span></div><div class="big" style="color:var(--gold)">終局</div><div class="tot">${w}</div><div class="mv"><span>あなた <b>${a.toLocaleString()}</b></span><span>${NAME[1]} <b>${b.toLocaleString()}</b></span></div><button class="btn" id="bAgain">もう一度</button><button class="btn sub" id="bTop">タイトルへ</button>`;
- $('#res').classList.add('on');$('#bAgain').onclick=()=>{$('#res').classList.remove('on');run(newGame());};$('#bTop').onclick=()=>toTitle('');if(S.net)$('#bAgain').style.display='none';finalExtra3(a,b);loveEnd3(a,b);if(a>b)misAdd3(['gwin']);document.body.classList.remove('fever','ren3','tengoku');renBadge3(0);lampOff3();}
+ $('#res').classList.add('on');$('#bAgain').onclick=()=>{$('#res').classList.remove('on');run(newGame());};$('#bTop').onclick=()=>toTitle('');if(S.net)$('#bAgain').style.display='none';finalExtra3(a,b);loveEnd3(a,b);if(a>b)misAdd3(['gwin']);document.body.classList.remove('fever','ren3','tengoku');delete document.body.dataset.tg;renBadge3(0);lampOff3();}
 // ---------- 表示
 function meldHTML(m){const ts=m.tiles;
  if(m.t==='an')return backHTML()+tileHTML(ts[1])+tileHTML(ts[2])+backHTML();
@@ -1382,7 +1392,7 @@ const syncM=()=>{$('#mAuto').textContent='オート：'+(autoT?'オン':'オフ'
 $('#mAuto').onclick=()=>{$('#bAuto').click();syncM();};
 $('#mBgm2').onclick=()=>{$('#bBgm').click();syncM();};
 $('#mFull').onclick=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;let ok=false;try{const p=f&&f.call(d);ok=!!f;if(p&&p.catch)p.catch(()=>banner('この画面では全画面にできません'));}catch(e){}if(!ok)banner('この画面では全画面にできません');};
-function toTitle(msg){netLeave3();stpStop3();lampOff3();document.body.classList.remove('fever','ren3','tengoku');renBadge3(0);setTimeout(loginChk3,500);$('#cut').classList.remove('on');GEN++;paused=false;S=null;clear3();sel=null;ui='';$$('.ov').forEach(o=>o.classList.remove('on'));$('#flash').classList.remove('on');document.body.classList.remove('super','ultra');bgmMode('n');$('#title').classList.add('on');$('#msg').textContent=msg;$('#bCont').disabled=!loadSave();segs();titleExtra3();}
+function toTitle(msg){netLeave3();stpStop3();lampOff3();document.body.classList.remove('fever','ren3','tengoku');delete document.body.dataset.tg;renBadge3(0);setTimeout(loginChk3,500);$('#cut').classList.remove('on');GEN++;paused=false;S=null;clear3();sel=null;ui='';$$('.ov').forEach(o=>o.classList.remove('on'));$('#flash').classList.remove('on');document.body.classList.remove('super','ultra');bgmMode('n');$('#title').classList.add('on');$('#msg').textContent=msg;$('#bCont').disabled=!loadSave();segs();titleExtra3();}
 $('#bCont').onclick=()=>{const s=loadSave();if(!s)return;se('tap');GEN++;paused=false;S=s;S.riichiPending=false;ui='';$('#title').classList.remove('on');
  setMood();setFace('n');render();
  if(S.phase==='p_turn'){if(S.drawn!=null)afterPlayerDraw();else render();}
@@ -1688,7 +1698,7 @@ const YKL3=[
 const yRow3=ks=>ks.length?`<div class="kt">${ks.map(KT3).join('')}</div>`:'';
 const star3=n=>'<span class="dif">'+'★'.repeat(n)+'☆'.repeat(4-n)+'</span>';
 function learnHTML3(tab){
- const tabs=[['basic','基本'],['yaku','役一覧'],['ykm','役満'],['pts','点数']];
+ const tabs=[['basic','基本'],['yaku','役一覧'],['ykm','役満'],['pts','点数'],['tech','実践'],['quiz','クイズ']];
  let h=`<h2>麻雀教室</h2><div class="ltab">${tabs.map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div><div class="lbody">`;
  if(tab==='basic')h+=`
  <h3>① 目的</h3><p>手牌14枚で<b>「4つの組（面子）＋1つの頭（雀頭）」</b>を作ると和了（あがり）です。</p>${yRow3([1,2,3,13,13,13,24,25,26,31,31,31,6,6])}
@@ -1701,9 +1711,33 @@ function learnHTML3(tab){
  <h3>⑧ 初心者のコツ</h3><p>・まずは<b>リーチ</b>と<b>タンヤオ</b>（2〜8だけ）を狙おう<br>・白發中を2枚持ったら大事にしてポンしよう<br>・<b>金色に光る牌</b>がおすすめの捨て牌です<br>・卓のふちが光るのは<b>予告ランプ</b>。青＜緑＜赤＜虹の順にアツい！<br>・STEPが4まで進んだり、擬似連が×3になったら激アツ！</p>`;
  else if(tab==='yaku')h+=`<p class="tip">★が少ないほど作りやすい役です。「門前」は鳴かないときだけの役。</p>`+YK3.map(([n,han,c,how,ks,d])=>`<div class="yki"><div class="ykh"><b>${n}</b><span class="han">${han}</span>${c?`<small>${c}</small>`:''}${star3(d)}${(STATS.yaku||{})[n]?'<span class="gotm">和了済</span>':''}</div><p>${how}</p>${yRow3(ks)}</div>`).join('');
  else if(tab==='ykm')h+=`<p class="tip">役満は32000点（親は48000点）！ 和了ると「役満図鑑」に登録されます。</p>`+YKL3.map(([n,how,fx])=>`<div class="yki"><div class="ykh"><b>${n}</b><span class="han">役満</span>${(STATS.ykm||{})[n]?'<span class="gotm">和了済</span>':''}</div><p>${how}</p>${yRow3((YKFX3[fx]||{}).k||[])}</div>`).join('')+`<button class="btn sub" id="lZk">役満図鑑を見る</button>`;
- else h+=`<h3>点数のめやす（子）</h3><table class="ptb"><tr><td>1翻</td><td>1000点前後</td></tr><tr><td>2翻</td><td>2000点前後</td></tr><tr><td>3翻</td><td>3900点前後</td></tr><tr><td>4翻</td><td>7700〜8000点</td></tr><tr><td>5翻</td><td>満貫 8000点</td></tr><tr><td>6〜7翻</td><td>跳満 12000点</td></tr><tr><td>8〜10翻</td><td>倍満 16000点</td></tr><tr><td>11〜12翻</td><td>三倍満 24000点</td></tr><tr><td>13翻〜/役満</td><td>役満 32000点</td></tr></table><p>親は子の<b>1.5倍</b>もらえます。親が和了ると続けて親（連チャン）。<br>3連チャンでBGMが変わり、<b>5連チャンでフィーバー</b>、<b>7連チャンで天国モード</b>！</p><p>翻（ハン）は役の強さ、符（フ）は手の形のこまかい点数です。むずかしい計算はゲームが全部やってくれるので、まずは翻を覚えればOK！</p>`;
+ else if(tab==='tech')h+=techHTML3();
+ else if(tab==='quiz')h+=quizHTML3();
+ else if(tab==='pts')h+=`<h3>点数のめやす（子）</h3><table class="ptb"><tr><td>1翻</td><td>1000点前後</td></tr><tr><td>2翻</td><td>2000点前後</td></tr><tr><td>3翻</td><td>3900点前後</td></tr><tr><td>4翻</td><td>7700〜8000点</td></tr><tr><td>5翻</td><td>満貫 8000点</td></tr><tr><td>6〜7翻</td><td>跳満 12000点</td></tr><tr><td>8〜10翻</td><td>倍満 16000点</td></tr><tr><td>11〜12翻</td><td>三倍満 24000点</td></tr><tr><td>13翻〜/役満</td><td>役満 32000点</td></tr></table><p>親は子の<b>1.5倍</b>もらえます。親が和了ると続けて親（連チャン）。<br>3連チャンでBGMが変わり、<b>5連チャンでフィーバー</b>、<b>7連チャンで天国モード</b>！</p><p>翻（ハン）は役の強さ、符（フ）は手の形のこまかい点数です。むずかしい計算はゲームが全部やってくれるので、まずは翻を覚えればOK！</p>`;
  return h+`</div><button class="btn" id="lClose">閉じる</button>`;}
-function showLearn3(tab){$('#learnBox').innerHTML=furi3(learnHTML3(tab||'basic'));$('#learn').classList.add('on');$('#learnBox').scrollTop=0;}
+const TECH3=[['ベタオリ（守りの基本）','相手からリーチがかかり、自分の手がバラバラのときは、あがりをあきらめて、ぜったいに振り込まない牌を捨てる作戦です。',[]],
+['現物とスジ','リーチした相手がすでに捨てている牌を「現物」と呼び、ロンされる心配がゼロの安全牌です。迷ったら、まず現物をさがしましょう！',[]],
+['両面待ちの強さ','「4・5」と持っていて「3か6」を待つ形です。2種類・最大8枚の牌であがれるため、リーチをかけるときの理想の形です。',[3,4]],
+['フリテンに注意！','自分のあがり牌を、すでに自分で河に捨てていると「フリテン」になり、相手の捨て牌でロンできなくなります（ツモあがりだけは可能です）。',[]],
+['赤ドラの活用','赤く塗られた「5」の牌は、持っているだけでドラ1翻になります。ふつうの5より優先して手牌に残すと、点数がアップします！',[]]];
+const QZ_DATA3=[
+{q:'相手がリーチしました！一番安全に捨てられる牌はどれ？',c:['① 相手がすでに捨てている牌（現物）','② ドラのすぐ隣の牌','③ 自分の手牌で1枚だけの風牌'],a:0,e:'正解は①！相手がすでに捨てている牌（現物）には、ルール上ロンされないため100%安全です。'},
+{q:'「タンヤオ」を作るとき、使ってはいけない牌はどれ？',c:['① 2〜8の数字牌','② 赤ドラの5','③ 1・9の数字牌と字牌'],a:2,e:'正解は③！タンヤオは「2〜8の数字牌だけ」で作る役なので、1・9と字牌（東南西北白發中）は使えません。'},
+{q:'ポンやチーをして手牌をさらすと、使えなくなる役はどれ？',c:['① リーチ','② 役牌（白・發・中など）','③ 対々和（トイトイ）'],a:0,e:'正解は①！リーチは「門前（一度も鳴いていない状態）」でしかかけられません。'},
+{q:'「3・4」と持っていて「2か5」で待つ、2種類の牌であがれる強い待ちの名前は？',c:['① カンチャン待ち','② 両面（リャンメン）待ち','③ 単騎（タンキ）待ち'],a:1,e:'正解は②！数字が2つ連続していて両側で待てる形を「両面待ち」と呼び、とてもあがりやすい形です。'},
+{q:'自分のあがり牌を、すでに自分で捨ててしまっている状態「フリテン」のとき、どうなる？',c:['① ロンはできないが、ツモならあがれる','② ロンもツモも一切できなくなる','③ 点数が半分になるがロンできる'],a:0,e:'正解は①！フリテン中は相手の捨て牌でロンできませんが、自分で引いてくる「ツモあがり」ならあがれます。'},
+{q:'役満「国士無双」を集めるのに必要な牌はどれ？',c:['① 2〜8の牌を全種類','② 1・9・字牌の全13種類','③ 萬子の1〜9だけ'],a:1,e:'正解は②！1・9の数字牌（6種）と字牌（7種）の合計13種類を1枚ずつ集め、どれか1つをペアにすると完成します。'}];
+function newQz3(){const o=QZ_DATA3.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return{o,i:0,sc:0,pick:null};}
+let QZ3=newQz3();
+function techHTML3(){return `<p class="tip">対局で役に立つ、5つのコツです。</p>`+TECH3.map(([t,b,k])=>`<div class="yki"><div class="ykh"><b>${t}</b></div><p>${b}</p>${k.length?yRow3(k):''}</div>`).join('');}
+function quizHTML3(){const Q=QZ3;if(Q.i>=Q.o.length){const n=Q.o.length,m=Q.sc===n?'全問正解！麻雀はかせです！':Q.sc>=n-2?'すごい！もうすぐ麻雀はかせ！':'ざんねん…もういちど読んでみよう！';return `<h3>けっか</h3><div class="qzr"><b>${Q.sc}</b> / ${n} 問正解</div><p>${m}</p><button class="btn" data-qr="1">もういちど</button>`;}
+ const d=QZ_DATA3[Q.o[Q.i]];let h=`<h3>だい ${Q.i+1} 問 / ${Q.o.length}</h3><p>${d.q}</p>`;
+ h+=d.c.map((t,k)=>{let cl='qzb';if(Q.pick!==null){if(k===d.a)cl+=' ok';else if(k===Q.pick)cl+=' ng';}return `<button class="${cl}" data-qa="${k}" ${Q.pick!==null?'disabled':''}>${t}</button>`;}).join('');
+ if(Q.pick!==null)h+=`<div class="yki"><b>${Q.pick===d.a?'⭕ せいかい！':'❌ ざんねん…'}</b><p>${d.e}</p></div><button class="btn" data-qn="1">${Q.i+1>=Q.o.length?'けっかを見る':'つぎの問題'}</button>`;
+ return h;}
+$('#learn').addEventListener('click',e=>{const a=e.target.closest('[data-qa]');if(a&&QZ3.pick===null){const k=+a.dataset.qa,d=QZ_DATA3[QZ3.o[QZ3.i]];QZ3.pick=k;if(k===d.a){QZ3.sc++;se('tap');try{misAdd3(['quiz']);}catch(er){}}showLearn3('quiz',1);return;}
+ if(e.target.closest('[data-qn]')){QZ3.i++;QZ3.pick=null;se('tap');showLearn3('quiz',1);return;}if(e.target.closest('[data-qr]')){se('tap');showLearn3('quiz');}});
+function showLearn3(tab,keep){if(tab==='quiz'&&!keep)QZ3=newQz3();$('#learnBox').innerHTML=furi3(learnHTML3(tab||'basic'));$('#learn').classList.add('on');$('#learnBox').scrollTop=0;}
 $('#learn').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){se('tap');showLearn3(t.dataset.t);return;}if(e.target.closest('#lClose')){se('tap');$('#learn').classList.remove('on');}if(e.target.closest('#lZk')){se('tap');$('#learn').classList.remove('on');showZukan3();}});
 // ---- 役満図鑑
 function showZukan3(){const o=STATS.ykm||{},got=YML.filter(n=>o[n]).length;
@@ -1719,7 +1753,7 @@ $('#res').addEventListener('click',e=>{const td=e.target.closest('.yk td:first-c
 
 // ===================== 予告・連チャン・ログボ・ミッション =====================
 // ---- 読み仮名
-const FURI3=[['門前清自摸和','メンゼンツモ'],['混全帯幺九','チャンタ'],['純全帯幺九','ジュンチャン'],['国士無双','コクシムソウ'],['九蓮宝燈','チューレンポートー'],['嶺上開花','リンシャンカイホウ'],['海底摸月','ハイテイ'],['河底撈魚','ホウテイ'],['三色同順','サンショク'],['三色同刻','サンショクドーコー'],['一気通貫','イッツー'],['東南西北','トンナンシャーペー'],['四暗刻','スーアンコー'],['三暗刻','サンアンコー'],['四槓子','スーカンツ'],['三槓子','サンカンツ'],['断幺九','タンヤオ'],['一盃口','イーペーコー'],['二盃口','リャンペーコー'],['七対子','チートイツ'],['対々和','トイトイ'],['小三元','ショウサンゲン'],['大三元','ダイサンゲン'],['混老頭','ホンロートー'],['清老頭','チンロートー'],['混一色','ホンイツ'],['清一色','チンイツ'],['字一色','ツーイーソー'],['緑一色','リューイーソー'],['小四喜','ショウスーシー'],['大四喜','ダイスーシー'],['三倍満','サンバイマン'],['嶺上牌','リンシャンハイ'],['十三面','ジューサンメン'],['流し満貫','ながしマンガン'],['白・發・中','ハク・ハツ・チュン'],['白發中','ハクハツチュン'],
+const FURI3=[['安全牌','アンゼンパイ'],['赤ドラ','アカドラ'],['現物','ゲンブツ'],['手牌','テハイ'],['嵌張','カンチャン'],['河','カワ'],['門前清自摸和','メンゼンツモ'],['混全帯幺九','チャンタ'],['純全帯幺九','ジュンチャン'],['国士無双','コクシムソウ'],['九蓮宝燈','チューレンポートー'],['嶺上開花','リンシャンカイホウ'],['海底摸月','ハイテイ'],['河底撈魚','ホウテイ'],['三色同順','サンショク'],['三色同刻','サンショクドーコー'],['一気通貫','イッツー'],['東南西北','トンナンシャーペー'],['四暗刻','スーアンコー'],['三暗刻','サンアンコー'],['四槓子','スーカンツ'],['三槓子','サンカンツ'],['断幺九','タンヤオ'],['一盃口','イーペーコー'],['二盃口','リャンペーコー'],['七対子','チートイツ'],['対々和','トイトイ'],['小三元','ショウサンゲン'],['大三元','ダイサンゲン'],['混老頭','ホンロートー'],['清老頭','チンロートー'],['混一色','ホンイツ'],['清一色','チンイツ'],['字一色','ツーイーソー'],['緑一色','リューイーソー'],['小四喜','ショウスーシー'],['大四喜','ダイスーシー'],['三倍満','サンバイマン'],['嶺上牌','リンシャンハイ'],['十三面','ジューサンメン'],['流し満貫','ながしマンガン'],['白・發・中','ハク・ハツ・チュン'],['白發中','ハクハツチュン'],
  ['麻雀','マージャン'],['和了','あがり'],['面子','メンツ'],['雀頭','ジャントウ'],['順子','シュンツ'],['刻子','コーツ'],['槓子','カンツ'],['対子','トイツ'],['萬子','マンズ'],['筒子','ピンズ'],['索子','ソーズ'],['字牌','ジハイ'],['数牌','シューパイ'],['役牌','ヤクハイ'],['場風','バカゼ'],['自風','ジカゼ'],['門前','メンゼン'],['立直','リーチ'],['一発','イッパツ'],['平和','ピンフ'],['槍槓','チャンカン'],['満貫','マンガン'],['跳満','ハネマン'],['倍満','バイマン'],['役満','ヤクマン'],['単騎','タンキ'],['天和','テンホー'],['地和','チーホー'],['純正','ジュンセイ'],['両面','リャンメン'],['加槓','カカン'],['配牌','ハイパイ'],['翻','ハン'],['符','フ'],['牌','パイ'],['親','おや']];
 const FURIRE3=new RegExp(FURI3.map(x=>x[0].replace(/[・]/g,'\\$&')).join('|'),'g'),FURIM3=Object.fromEntries(FURI3);
 function furi3(html){return html.split(/(<svg[\s\S]*?<\/svg>|<rt>[\s\S]*?<\/rt>|<[^>]+>)/).map((seg,i)=>i%2?seg:seg.replace(FURIRE3,w=>`<ruby>${w}<rt>${FURIM3[w]}</rt></ruby>`)).join('');}
@@ -1746,14 +1780,17 @@ function nextYk3(){if(!S||S.net||S.daily||S.phase==='over')return '';
 const PANIC3=[['ちょ、ちょっと待ってください〜！','もう親を流させて…！'],['むぅ…止まらんのう','そろそろ止めんといかんな'],['…調子に乗らないで','その連チャン、ここで終わりよ'],['え〜っ、また〜!?','ストップストップ〜！'],['レンチャン、ケイカイレベル上昇。','ケイサンガイ…ケイサンガイ…'],['ほう…天国に愛されているのね','面白い。でも次は止めるわ']];
 function renBadge3(r){const b=$('#renB');if(!b)return;if(r<2){b.className='';b.textContent='';return;}
  b.textContent=r+'連';b.className='on '+(r>=7?'r7':r>=5?'r5':r>=4?'r4':'r2');}
-function renFx3(r){const b=document.body.classList;b.toggle('tengoku',r>=7);
+function tgCut3(g){let c=$('#tgCut');if(!c){c=document.createElement('div');c.id='tgCut';document.body.appendChild(c);}const T=[['','',''],['✨ 天国モード突入 ✨','7連チャン達成！黄金の祝福タイム'],['🔥 超天国モード 🔥','10連チャン！無双の時間'],['🌈 神域天国モード 🌈','15連チャン！伝説の領域']][g];c.innerHTML=`<div class="t">${T[0]}</div><div class="s">${T[1]}</div>`;c.classList.remove('show');void c.offsetWidth;c.classList.add('show');setTimeout(()=>c.classList.remove('show'),2700);}
+(function(){const a=document.createElement('div');a.id='tgAura';document.body.appendChild(a);})();
+function renFx3(r){const b=document.body.classList;b.toggle('tengoku',r>=7);const tg=r>=15?3:r>=10?2:r>=7?1:0;if(tg)document.body.dataset.tg=tg;else delete document.body.dataset.tg;
+ if(r===10||r===15){setTimeout(()=>tgCut3(tg),1700);confetti3(r===15?300:240);}
  if(r>=2){const p=$('#renPop');p.innerHTML=`<b>${r}</b><span>連チャン</span>`;p.className='';void p.offsetWidth;p.className='on '+(r>=7?'r7':r>=5?'r5':r>=4?'r4':'r2');
   if(ST.se&&AU.ctx){const t=AU.ctx.currentTime+.02;for(let i=0;i<Math.min(r,8);i++)tone(mf(72+i*2),t+i*.06,.2,'triangle',.12,AU.s);}}
- if(r===7){setTimeout(()=>banner('天国モード突入！！'),1700);confetti3(200);STATS.tengoku=1;saveStats();ach3();}
+ if(r===7){setTimeout(()=>tgCut3(1),1700);confetti3(200);STATS.tengoku=1;saveStats();ach3();}
  if(r>=2&&!S.net){const i=Math.max(0,Math.min(5,ST.chara)),L=PANIC3[i];setTimeout(()=>{if(S&&S.hands)cutIn3(L[Math.floor(rnd()*L.length)],'shock',1.9);},r>=3?1500:300);}
  renBadge3(r);}
 // ---- ログインボーナス・今日のミッション
-const MIS3=[['riichi','リーチで和了る',2],['tsumo','ツモで和了る',2],['tanyao','タンヤオで和了る',1],['yakuhai','役牌で和了る',1],['mangan','満貫以上で和了る',1],['ura','裏ドラをのせて和了る',1],['naki','ポンかチーをして和了る',1],['agari','3回和了る',3],['gwin','対局に勝つ',1],['pinfu','平和で和了る',1],['dora','ドラを3枚以上のせて和了る',1],['honitsu','混一色か清一色で和了る',1]];
+const MIS3=[['riichi','リーチで和了る',2],['tsumo','ツモで和了る',2],['tanyao','タンヤオで和了る',1],['yakuhai','役牌で和了る',1],['mangan','満貫以上で和了る',1],['ura','裏ドラをのせて和了る',1],['naki','ポンかチーをして和了る',1],['agari','3回和了る',3],['gwin','対局に勝つ',1],['pinfu','平和で和了る',1],['dora','ドラを3枚以上のせて和了る',1],['honitsu','混一色か清一色で和了る',1],['quiz','麻雀教室のクイズに正解する',1]];
 const LK3='mj2p-login',MK3='mj2p-mis';
 function today3b(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function misToday3(){let m=null;try{m=JSON.parse(localStorage.getItem(MK3)||'null')}catch(e){}const day=today3b();
