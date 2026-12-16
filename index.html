@@ -413,6 +413,9 @@ body.ultra .tbl{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0f
 #title .t3 .btn{font-size:13px;padding:0 2px}#title #bVoice{font-size:12px;padding:0 3px}
 #title .sec .tb2{margin:4px 0}#title #storyInfo{margin:2px 0}
 #title .sec .mline{margin:2px auto}
+#title .box{zoom:var(--fk,1);max-height:calc((100dvh - 20px)/var(--fk,1))}
+#title .btn{white-space:normal;line-height:1.25}
+#pwaRow{margin:20px 0 8px!important}#pwaTip{top:-17px;right:10px}
 @media (max-height:760px){#logo{display:none}}
 details{margin-top:8px;font-size:14px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px}
 details summary{cursor:pointer;min-height:32px;line-height:32px}
@@ -1409,6 +1412,8 @@ $('#mAuto').onclick=()=>{$('#bAuto').click();syncM();};
 $('#mBgm2').onclick=()=>{$('#bBgm').click();syncM();};
 $('#mFull').onclick=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;let ok=false;try{const p=f&&f.call(d);ok=!!f;if(p&&p.catch)p.catch(()=>banner('この画面では全画面にできません'));}catch(e){}if(!ok)banner('この画面では全画面にできません');};
 function toTitle(msg){netLeave3();stpStop3();lampOff3();document.body.classList.remove('fever','ren3','tengoku');delete document.body.dataset.tg;renBadge3(0);setTimeout(loginChk3,500);$('#cut').classList.remove('on');GEN++;paused=false;S=null;clear3();sel=null;ui='';$$('.ov').forEach(o=>o.classList.remove('on'));$('#flash').classList.remove('on');document.body.classList.remove('super','ultra');bgmMode('n');$('#title').classList.add('on');$('#msg').textContent=msg;$('#bCont').disabled=!loadSave();segs();titleExtra3();}
+function fsK3(){try{const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;left:0;top:0;width:1em;font-size:100px;height:1px';document.body.appendChild(d);const k=d.getBoundingClientRect().width/100;d.remove();const f=(k>1.25&&isFinite(k))?1.25/k:1;document.documentElement.style.setProperty('--fk',String(f));}catch(e){}}
+fsK3();addEventListener('resize',fsK3);
 $('#bMore').onclick=()=>{const m=$('#more'),o=m.style.display==='none';m.style.display=o?'block':'none';$('#bMore').textContent=(o?'▼':'▶')+' そのほか';se('tap');};
 $('#bCont').onclick=()=>{const s=loadSave();if(!s)return;se('tap');GEN++;paused=false;S=s;S.riichiPending=false;ui='';$('#title').classList.remove('on');
  setMood();setFace('n');render();
