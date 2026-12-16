@@ -417,6 +417,7 @@ body.ultra .tbl{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0f
 #title .btn{white-space:normal;line-height:1.25}
 #pwaRow{margin:20px 0 8px!important}#pwaTip{top:-17px;right:10px}
 #title .logo{--w:min(calc((100vw - 76px)/14.6),22px);flex-wrap:nowrap;max-width:none;margin:0 auto 2px}
+body.stand3 #title .logo{--w:min(calc((100vw - 110px)/7.6),26px);flex-wrap:wrap;max-width:calc(var(--w)*7.6);gap:1px}
 details{margin-top:8px;font-size:14px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px}
 details summary{cursor:pointer;min-height:32px;line-height:32px}
 details li{margin:4px 0}
@@ -471,7 +472,7 @@ details li{margin:4px 0}
   <div class="tb2" id="pwaRow"><button class="btn sub" id="bInstall" style="display:none"></button><span id="pwaTip">アプリとして遊べる！</span></div>
   <div class="sec">
    <div class="tb2"><button class="btn" id="bNew">はじめから</button></div>
-   <div class="tb2 t3"><button class="btn sub" id="bCont">続きから</button><button class="btn sub" id="bStory">ストーリー</button><button class="btn sub" id="bDaily">今日の一局</button></div>
+   <div class="tb2 t3"><button class="btn sub" id="bCont">続きから</button><button class="btn sub" id="bStory">ストーリー</button><button class="btn" id="bLearn" style="background:linear-gradient(#ff9a4d,#ff6a1f);color:#2a1000">麻雀教室</button></div>
    <div class="tb2"><button class="btn" id="bYkm" style="background:linear-gradient(90deg,#ff5a8a,#ffd84a,#5ad6ff,#b07bff);color:#2a1a04">役満モード</button><button class="btn" id="bNet" style="background:linear-gradient(90deg,#2fb6ff,#7a5cff);color:#fff">オンライン対戦</button></div>
    <div id="storyInfo" class="tip"></div>
   </div>
@@ -483,7 +484,7 @@ details li{margin:4px 0}
   <div class="tb2"><button class="btn sub" id="bSet">設定・ルール</button><button class="btn sub" id="bMore">▶ そのほか</button></div>
   <div class="sec" id="more" style="display:none">
    <div id="misBox" style="text-align:center"></div>
-   <div class="tb2"><button class="btn sub" id="bLearn">麻雀教室</button><button class="btn sub" id="bZukan">役満図鑑</button></div>
+   <div class="tb2"><button class="btn sub" id="bDaily">今日の一局</button><button class="btn sub" id="bZukan">役満図鑑</button></div>
    <div class="tb2"><button class="btn sub" id="bStat">戦績・役図鑑</button><button class="btn sub" id="bVoice"></button></div>
    <div class="row"><span>牌のデザイン</span><div class="seg2" id="skinSeg"></div></div>
   </div>
@@ -1865,7 +1866,7 @@ voiceBtn3();
 // ---- ホーム画面に追加（ボタン・案内）
 let PWAP3=null;const PWA_URL3='https://glhlogflo7-a11y.github.io/mahjong-tengoku/';
 const pwaStand3=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;}catch(e){return false;}};
-function pwaBtn3(){const b=$('#bInstall');if(!b)return;const t=$('#pwaTip');if(pwaStand3()){b.style.display='none';if(t)t.style.display='none';return;}b.style.display='';if(t)t.style.display='block';b.textContent='📲 ホーム画面に追加';}
+function pwaBtn3(){const b=$('#bInstall');if(!b)return;const t=$('#pwaTip');if(pwaStand3()){document.body.classList.add('stand3');b.style.display='none';if(t)t.style.display='none';return;}b.style.display='';if(t)t.style.display='block';b.textContent='📲 ホーム画面に追加';}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWAP3=e;pwaBtn3();});
 window.addEventListener('appinstalled',()=>{PWAP3=null;pwaBtn3();try{banner('ホーム画面に追加しました！');}catch(e){}});
 function pwaGuide3(){const here=/github\.io$/.test(location.hostname);
