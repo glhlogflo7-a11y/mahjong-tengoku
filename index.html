@@ -416,7 +416,7 @@ body.ultra .tbl{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0f
 #title .box{zoom:var(--fk,1);max-height:calc((100dvh - 20px)/var(--fk,1))}
 #title .btn{white-space:normal;line-height:1.25}
 #pwaRow{margin:20px 0 8px!important}#pwaTip{top:-17px;right:10px}
-@media (max-height:760px){#logo{display:none}}
+#title .logo{--w:min(calc((100vw - 76px)/14.6),22px);flex-wrap:nowrap;max-width:none;margin:0 auto 2px}
 details{margin-top:8px;font-size:14px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px}
 details summary{cursor:pointer;min-height:32px;line-height:32px}
 details li{margin:4px 0}
@@ -482,6 +482,7 @@ details li{margin:4px 0}
   </div>
   <div class="tb2"><button class="btn sub" id="bSet">設定・ルール</button><button class="btn sub" id="bMore">▶ そのほか</button></div>
   <div class="sec" id="more" style="display:none">
+   <div id="misBox" style="text-align:center"></div>
    <div class="tb2"><button class="btn sub" id="bLearn">麻雀教室</button><button class="btn sub" id="bZukan">役満図鑑</button></div>
    <div class="tb2"><button class="btn sub" id="bStat">戦績・役図鑑</button><button class="btn sub" id="bVoice"></button></div>
    <div class="row"><span>牌のデザイン</span><div class="seg2" id="skinSeg"></div></div>
@@ -1412,7 +1413,7 @@ $('#mAuto').onclick=()=>{$('#bAuto').click();syncM();};
 $('#mBgm2').onclick=()=>{$('#bBgm').click();syncM();};
 $('#mFull').onclick=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;let ok=false;try{const p=f&&f.call(d);ok=!!f;if(p&&p.catch)p.catch(()=>banner('この画面では全画面にできません'));}catch(e){}if(!ok)banner('この画面では全画面にできません');};
 function toTitle(msg){netLeave3();stpStop3();lampOff3();document.body.classList.remove('fever','ren3','tengoku');delete document.body.dataset.tg;renBadge3(0);setTimeout(loginChk3,500);$('#cut').classList.remove('on');GEN++;paused=false;S=null;clear3();sel=null;ui='';$$('.ov').forEach(o=>o.classList.remove('on'));$('#flash').classList.remove('on');document.body.classList.remove('super','ultra');bgmMode('n');$('#title').classList.add('on');$('#msg').textContent=msg;$('#bCont').disabled=!loadSave();segs();titleExtra3();}
-function fsK3(){try{const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;left:0;top:0;width:1em;font-size:100px;height:1px';document.body.appendChild(d);const k=d.getBoundingClientRect().width/100;d.remove();const f=(k>1.25&&isFinite(k))?1.25/k:1;document.documentElement.style.setProperty('--fk',String(f));}catch(e){}}
+function fsK3(){try{const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;left:0;top:0;width:1em;font-size:100px;height:1px';document.body.appendChild(d);const k=d.getBoundingClientRect().width/100;d.remove();const f=(k>1.1&&isFinite(k))?1.1/k:1;document.documentElement.style.setProperty('--fk',String(f));}catch(e){}}
 fsK3();addEventListener('resize',fsK3);
 $('#bMore').onclick=()=>{const m=$('#more'),o=m.style.display==='none';m.style.display=o?'block':'none';$('#bMore').textContent=(o?'▼':'▶')+' そのほか';se('tap');};
 $('#bCont').onclick=()=>{const s=loadSave();if(!s)return;se('tap');GEN++;paused=false;S=s;S.riichiPending=false;ui='';$('#title').classList.remove('on');
@@ -1494,7 +1495,7 @@ const SKIN3=[['白','normal',()=>true,'最初から'],['金','gold',()=>STATS.wi
 function applySkin3(){if(!R3||!R3.mb)return;const i=SKIN3[ST.skin||0]&&SKIN3[ST.skin||0][2]()?ST.skin||0:0,sk=SKIN3[i][1],base={normal:0xffffff,gold:0xffcf55,black:0x585858,crystal:0xc4ecff,sakura:0xffbfd6}[sk];
  R3.mb.forEach((m,j)=>{m.color.setHex(base);if(j===1)m.color.multiplyScalar(.4);m.metalness=sk==='gold'?.55:sk==='black'?.25:0;m.roughness=sk==='gold'?.22:.3;m.transparent=sk==='crystal';m.opacity=sk==='crystal'?.5:1;m.needsUpdate=true;});}
 function titleExtra3(){const ss=$('#skinSeg');if(ss)ss.innerHTML=SKIN3.map(([n,,ok,how],i)=>`<button data-s="${i}" class="${(ST.skin||0)===i?'on':''}" ${ok()?'':'disabled'} title="${how}">${n}</button>`).join('');
- const si=$('#storyInfo');if(si){const st=STORY.stage,rec=dailyRec3();si.innerHTML=(st>=6?'ストーリー制覇済み！':`ストーリー：${st+1}人目 ${CH[ORDER3[st]].name}（全6人）`)+(rec?`　今日の一局 最高 ${rec.best>=0?'+':''}${rec.best.toLocaleString()}点`:'')+misLine3();}}
+ const si=$('#storyInfo');if(si){const st=STORY.stage,rec=dailyRec3();si.innerHTML=(st>=6?'ストーリー制覇済み！':`ストーリー：${st+1}人目 ${CH[ORDER3[st]].name}（全6人）`)+(rec?`　今日の一局 最高 ${rec.best>=0?'+':''}${rec.best.toLocaleString()}点`:'')+'';const mb=$('#misBox');if(mb)mb.innerHTML=misLine3();}}
 $('#skinSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b||b.disabled)return;ST.skin=+b.dataset.s;saveSet();applySkin3();titleExtra3();se('tap');});
 // 最初のタップと対局開始時に自動で全画面にする（ブラウザはタップなしでは全画面にできない）
 let fsTried3=false;
