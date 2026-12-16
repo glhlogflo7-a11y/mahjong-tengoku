@@ -1177,7 +1177,7 @@ function threeLayout(reveal,info){
   if(M.length)x=placeMelds3(1,M,x,LAY.cz-.2,ms)+.3;
   seq.forEach(t=>{if(d1&&t===d1)x+=.35;const cx=x+.515;if(reveal){place3(t,cx,TD/2,LAY.cz-.2,QLY);stag3(t);}else place3(t,cx,.72,LAY.cz,QCPU);x+=1.03;});}
  {const land3=LAY.hz<10,RN=land3?4:5,MX=land3?14:12;
- for(const p of [0,1]){const vis=S.river[p].filter(e=>!e.cl),n=vis.length,wide=Math.min(MX,Math.max(6,Math.ceil((n-12)/(RN-2)))),cap=r=>(r<2?6:wide)*1.03/2+.05,qa=p?QLYR3:QLY,qs=p?QSDR3:QSIDE;let row=0,x=-cap(0);
+ for(const p of [0,1]){const vis=S.river[p].filter(e=>!e.cl),n=vis.length,wide=Math.min(MX,Math.max(8,Math.ceil(n/RN))),cap=r=>wide*1.03/2+.05,qa=p?QLYR3:QLY,qs=p?QSDR3:QSIDE;let row=0,x=-cap(0);
   vis.forEach(e=>{const w=e.ri?TH:TW;if(x+w>cap(row)+.45){row++;x=-cap(row)}const z=p?-(1.95+row*1.38):(1.95+row*1.38),cx=x+w/2;place3(e.t,p?-cx:cx,TD/2,z,e.ri?qs:qa);x+=w+.03;});}}
  S.doraInd.slice(0,S.doraN).forEach((t,i)=>{const m=wall3[5+i*2];place3(t,m?m.position.x:-5.66+i*.87,TD*.86*1.5,LAY.wz,QLY,.86,4);});
  spawn3=null;
@@ -1305,7 +1305,7 @@ function flatLayout(reveal,info){
  const gap=x=>`<span style="flex:none;width:${(tw*x).toFixed(0)}px"></span>`;
  const oh=(reveal?r1.map(t=>tileHTML(t)).join('')+(d1?gap(.3)+tileHTML(d1):''):r1.map(()=>backHTML()).join('')+(d1?gap(.3)+backHTML():''))+(M1.length?gap(.4)+M1.map(flatMeld3).join(''):'');
  // 河と点数盤
- const per=land?12:6,riv=p=>S.river[p].filter(e=>!e.cl),rows=p=>Math.max(1,Math.ceil(riv(p).length/per));
+ const per=8,riv=p=>S.river[p].filter(e=>!e.cl),rows=p=>Math.max(1,Math.ceil(riv(p).length/per));
  const midTop=top+tw*1.44+8,midH=Math.max(60,H-midTop-midBot),midW=W-lft-8;
  const rw=Math.max(12,Math.min(30,(midW-12)/(per+.6),(midH-44)/((rows(0)+rows(1))*1.44+.4)));
  const last=S.lastD&&S.lastD.t?S.lastD.t.id:-1;
