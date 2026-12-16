@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#14213a"><meta name="mobile-web-app-capable" content="yes">
 <title>麻雀天国</title>
 <meta name="claude:search" content="二人打ちの麻雀ゲーム。3Dの麻雀卓で実写風のキャラクターと対局し、リーチ・ポン・チー・カンで和了を目指す。スーパーリーチやウルトラスーパーリーチの演出、ストーリー、今日の一局、役満モードがある。スマホの縦向き・横向きで遊べる。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,6 +64,7 @@ body.tengoku #app::after{content:'天国モード';position:fixed;top:calc(52px 
 #tgCut.show{display:block;animation:tgPop 2.6s forwards ease-out}#tgCut .t{font-size:clamp(18px,5.6vw,24px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff59d;text-shadow:0 2px 6px rgba(0,0,0,.8)}#tgCut .s{margin-top:6px;font-size:15px;font-weight:700}
 body.tengoku[data-tg="2"] #app::after{content:'超天国モード';background:linear-gradient(90deg,#ffe082,#ffb300,#ff6f00);color:#3e2723;text-shadow:none}
 body.tengoku[data-tg="3"] #app::after{content:'神域天国モード';background:linear-gradient(90deg,#fff59d,#ff1f5a,#9a2bff,#16a0ff,#fff59d);color:#fff}
+#bInstall{margin-top:6px}.pwaNote{font-size:15px;line-height:1.9}.pwaNote b{color:#ffd84a}
 #lgv{z-index:42}#lgv .box{max-height:92dvh;overflow:auto}
 .card7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
 .card7 .d{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);font-weight:900;font-size:16px}
@@ -466,6 +468,7 @@ details li{margin:4px 0}
   <div class="row"><span>CPUの強さ</span><div class="seg" data-set="cpu"></div></div>
   <div class="row"><span>対局</span><div class="seg" data-set="len"></div></div>
   <div class="tb2"><button class="btn sub" id="bLearn">麻雀教室</button><button class="btn sub" id="bZukan">役満図鑑</button></div>
+  <button class="btn sub" id="bInstall" style="display:none"></button>
   <div class="tb2"><button class="btn sub" id="bSet">設定・ルール</button><button class="btn sub" id="bStat">戦績・役図鑑</button></div>
  </div>
 </div>
@@ -1829,6 +1832,21 @@ $('#lgv').addEventListener('click',e=>{if(e.target.closest('#lgClose')){$('#lgv'
 function misLine3(){const m=misToday3(),d=m.ids.filter(id=>m.done[id]).length;return `<button class="mline" id="bMis">今日のミッション ${d}/3${m.all?' ✅':''}　スタンプ ${loginGet3().n}/7</button>`;}
 document.addEventListener('click',e=>{if(e.target.closest('#bMis')){se('tap');$('#lgBox').innerHTML=loginHTML3(loginGet3(),false);$('#lgv').classList.add('on');}});
 
+
+// ---- ホーム画面に追加（ボタン・案内）
+let PWAP3=null;const PWA_URL3='https://glhlogflo7-a11y.github.io/mahjong-tengoku/';
+const pwaStand3=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;}catch(e){return false;}};
+function pwaBtn3(){const b=$('#bInstall');if(!b)return;if(pwaStand3()){b.style.display='none';return;}b.style.display='';b.textContent=PWAP3?'📲 ホーム画面に追加':'📲 ホーム画面への追加のしかた';}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWAP3=e;pwaBtn3();});
+window.addEventListener('appinstalled',()=>{PWAP3=null;pwaBtn3();try{banner('ホーム画面に追加しました！');}catch(e){}});
+function pwaGuide3(){const here=/github\.io$/.test(location.hostname);
+ $('#learnBox').innerHTML=`<h2>ホーム画面に追加</h2><div class="lbody pwaNote">${here?'':`<p class="tip">いま開いているページでは追加できないことがあります。Chromeで次のアドレスを開いてください。<br><b>${PWA_URL3}</b></p>`}
+ <h3>Androidの場合（Chrome）</h3><p>① 右上の <b>︙</b>（メニュー）を押す<br>② <b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>を押す<br>③ 「追加」または「インストール」を押す</p>
+ <h3>iPhoneの場合（Safari）</h3><p>① 下の <b>共有ボタン</b>（四角に上向きの矢印）を押す<br>② <b>「ホーム画面に追加」</b>を押す<br>③ 右上の「追加」を押す</p>
+ <p class="tip">追加すると、アドレス欄のない全画面のアプリのように遊べます。ボタンがすぐ出ないときは、少し遊んでからもう一度開いてください。</p></div><button class="btn" id="lClose">閉じる</button>`;$('#learn').classList.add('on');$('#learnBox').scrollTop=0;}
+$('#bInstall').onclick=async()=>{se('tap');if(PWAP3){try{PWAP3.prompt();await PWAP3.userChoice;}catch(e){}PWAP3=null;pwaBtn3();}else pwaGuide3();};
+pwaBtn3();
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 applyT3();
 try{init3D();}catch(e){console.warn('3D init failed',e);R3=null;}
 applyTbl3(false);

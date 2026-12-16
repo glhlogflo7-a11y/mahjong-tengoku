@@ -1,0 +1,17 @@
+{
+  "name": "麻雀天国",
+  "short_name": "麻雀天国",
+  "description": "二人打ちの麻雀ゲーム。実写風キャラと対戦、オンライン対戦もできます。",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#14213a",
+  "theme_color": "#14213a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
