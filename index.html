@@ -64,7 +64,7 @@ body.tengoku #app::after{content:'天国モード';position:fixed;top:calc(52px 
 #tgCut.show{display:block;animation:tgPop 2.6s forwards ease-out}#tgCut .t{font-size:clamp(18px,5.6vw,24px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff59d;text-shadow:0 2px 6px rgba(0,0,0,.8)}#tgCut .s{margin-top:6px;font-size:15px;font-weight:700}
 body.tengoku[data-tg="2"] #app::after{content:'超天国モード';background:linear-gradient(90deg,#ffe082,#ffb300,#ff6f00);color:#3e2723;text-shadow:none}
 body.tengoku[data-tg="3"] #app::after{content:'神域天国モード';background:linear-gradient(90deg,#fff59d,#ff1f5a,#9a2bff,#16a0ff,#fff59d);color:#fff}
-#pwaRow .btn{flex:1;font-size:13px}#bInstall,#bVoice{margin:0}#bVoice[aria-pressed=false]{opacity:.65}.pwaNote{font-size:15px;line-height:1.9}.pwaNote b{color:#ffd84a}
+#pwaRow{position:relative;margin-top:14px!important}#pwaRow .btn{flex:1;font-size:13px}#pwaTip{display:none;position:absolute;top:-11px;left:calc(50% - 4px);transform:translateX(-100%);z-index:2;pointer-events:none;background:#ffd84a;color:#3a2200;font-size:11px;font-weight:900;padding:1px 8px;border-radius:9px;border:1px solid #fff3b0;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.4)}#pwaTip::after{content:'';position:absolute;bottom:-5px;right:14px;border:3px solid transparent;border-top-color:#ffd84a;border-bottom:0}#bInstall,#bVoice{margin:0}#bVoice[aria-pressed=false]{opacity:.65}.pwaNote{font-size:15px;line-height:1.9}.pwaNote b{color:#ffd84a}
 #lgv{z-index:42}#lgv .box{max-height:92dvh;overflow:auto}
 .card7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
 .card7 .d{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);font-weight:900;font-size:16px}
@@ -459,7 +459,7 @@ details li{margin:4px 0}
   <div class="logo" id="logo"></div>
   <h1>麻雀天国</h1>
   <div id="msg"></div>
-  <div class="tb2" id="pwaRow"><button class="btn sub" id="bInstall" style="display:none"></button><button class="btn sub" id="bVoice"></button></div>
+  <div class="tb2" id="pwaRow"><button class="btn sub" id="bInstall" style="display:none"></button><span id="pwaTip">アプリとして遊べる！</span><button class="btn sub" id="bVoice"></button></div>
   <div class="tb2"><button class="btn" id="bNew">はじめから</button><button class="btn sub" id="bCont">続きから</button></div>
   <div class="tb2"><button class="btn" id="bStory">ストーリー</button><button class="btn sub" id="bDaily">今日の一局</button></div>
   <div class="tb2"><button class="btn" id="bNet" style="background:linear-gradient(90deg,#2fb6ff,#7a5cff);color:#fff">オンライン対戦</button><button class="btn" id="bYkm" style="background:linear-gradient(90deg,#ff5a8a,#ffd84a,#5ad6ff,#b07bff);color:#2a1a04">役満モード</button></div>
@@ -1845,11 +1845,11 @@ voiceBtn3();
 // ---- ホーム画面に追加（ボタン・案内）
 let PWAP3=null;const PWA_URL3='https://glhlogflo7-a11y.github.io/mahjong-tengoku/';
 const pwaStand3=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;}catch(e){return false;}};
-function pwaBtn3(){const b=$('#bInstall');if(!b)return;if(pwaStand3()){b.style.display='none';return;}b.style.display='';b.textContent='📲 ホーム画面に追加';}
+function pwaBtn3(){const b=$('#bInstall');if(!b)return;const t=$('#pwaTip');if(pwaStand3()){b.style.display='none';if(t)t.style.display='none';return;}b.style.display='';if(t)t.style.display='block';b.textContent='📲 ホーム画面に追加';}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWAP3=e;pwaBtn3();});
 window.addEventListener('appinstalled',()=>{PWAP3=null;pwaBtn3();try{banner('ホーム画面に追加しました！');}catch(e){}});
 function pwaGuide3(){const here=/github\.io$/.test(location.hostname);
- $('#learnBox').innerHTML=`<h2>ホーム画面に追加</h2><div class="lbody pwaNote">${here?'':`<p class="tip">いま開いているページでは追加できないことがあります。Chromeで次のアドレスを開いてください。<br><b>${PWA_URL3}</b></p>`}
+ $('#learnBox').innerHTML=`<h2>ホーム画面に追加</h2><div class="lbody pwaNote"><p>ホーム画面にアイコンができて、<b>アプリのように</b>アドレス欄なしで遊べます。</p>${here?'':`<p class="tip">いま開いているページでは追加できないことがあります。Chromeで次のアドレスを開いてください。<br><b>${PWA_URL3}</b></p>`}
  <h3>Androidの場合（Chrome）</h3><p>① 右上の <b>︙</b>（メニュー）を押す<br>② <b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>を押す<br>③ 「追加」または「インストール」を押す</p>
  <h3>iPhoneの場合（Safari）</h3><p>① 下の <b>共有ボタン</b>（四角に上向きの矢印）を押す<br>② <b>「ホーム画面に追加」</b>を押す<br>③ 右上の「追加」を押す</p>
  <p class="tip">追加すると、アドレス欄のない全画面のアプリのように遊べます。ボタンがすぐ出ないときは、少し遊んでからもう一度開いてください。</p></div><button class="btn" id="lClose">閉じる</button>`;$('#learn').classList.add('on');$('#learnBox').scrollTop=0;}
