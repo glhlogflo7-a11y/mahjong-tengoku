@@ -338,7 +338,7 @@ body.ultra .tbl{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0f
 @media (orientation:portrait){#plate0{bottom:calc(8px + env(safe-area-inset-bottom))}#acts{bottom:calc(8px + env(safe-area-inset-bottom))}}
 .card{padding:1px 7px 1px 1px;gap:4px}.card .av{width:24px;height:24px}.card b.pt{font-size:11px}.card .seat{font-size:9px;padding:0 4px;border-radius:5px}
 /* 実写ポートレートを大きく見せる＋表情の動き */
-#app{--pa:48px}
+#app{--pa:62px}
 .card{padding:3px 10px 3px 3px;gap:7px;border-radius:12px}
 .card .av{width:var(--pa);height:calc(var(--pa)*1.2);border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.28)}
 .card .info{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
@@ -347,7 +347,9 @@ body.ultra .tbl{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0f
 .card .rch{top:-9px;left:4px;font-size:10px}
 .card.turn .av{box-shadow:0 0 0 2px #ffd84a}
 @media (orientation:portrait){#acts{max-width:calc(100% - 150px)}}
-@media (orientation:landscape){#app{--pa:min(12vh,62px)}}
+@media (orientation:landscape){#app{--pa:min(14vh,72px)}}
+@media (orientation:portrait){#supTag{left:8px;right:auto;top:calc(90px + env(safe-area-inset-top));max-width:calc(100% - 190px);text-align:left;font-size:11px;line-height:1.25}}
+@media (orientation:portrait){body.flat #supTag{top:calc(128px + env(safe-area-inset-top))}}
 .real-avatar{transition:filter .4s}
 .real-avatar.m-smile{filter:brightness(1.08) saturate(1.18);animation:mHop .5s ease-out}
 .real-avatar.m-shock{filter:contrast(1.12);animation:mShake .45s linear}
@@ -1208,18 +1210,23 @@ function fit3(){
  renderer.setSize(w,h,false);camera.aspect=w/h;const land=w>h;camera.fov=land?44:46;
  LAY=land?{hz:8.9,pw:7.6,cz:-6.9,wz:-8.4,cap:()=>6.25}:{hz:11.2,pw:9.2,cz:-9.4,wz:-11.4,cap:()=>4.3};
  wall3.forEach((m,k)=>m.position.z=k<36?LAY.wz:LAY.pw);
- const el=land?.68:1.12;QSTAND=QQ(-(el-.22),0);
- const bot=land?6:Math.max(68,(($('#plate0')||{}).offsetHeight||0)+20),left=4,right=4,top=land?6:62,ow=Math.max(($('.hud')||{}).offsetWidth||0,($('#opp')||{}).offsetWidth||0)+52,xHi=land?Math.max(.4,1-2*ow/w):.99;
- camera.setViewOffset(w,h,-(left-right)/2,0,w,h);camera.updateProjectionMatrix();
+ let el=land?.68:1.12;
+ const bot=land?6:Math.max(68,(($('#plate0')||{}).offsetHeight||0)+20),left=4,right=4,ow=Math.max(($('.hud')||{}).offsetWidth||0,($('#opp')||{}).offsetWidth||0)+52,xHi=land?Math.max(.4,1-2*ow/w):.99;
+ let top=land?6:62;if(!land){const ob=$('#opp');if(ob){const r=ob.getBoundingClientRect(),sr=stg.getBoundingClientRect();top=Math.max(62,Math.round(r.bottom-sr.top)+6);}}
  const xMin=-1+2*left/w+.01,xMax=1-2*right/w-.01,yB=-1+2*bot/h,yT=1-2*top/h,H=LAY.hz,C=LAY.cz,W_=LAY.wz;
  const lo=[[-7.9,0,H+.6],[7.9,0,H+.6],[-7.9,1.3,H-.4],[7.9,1.3,H-.4]],hi=[[-7.9,1.6,C-.3],[7.9,1.6,C-.3],[-7.9,1.4,W_-.5],[7.9,1.4,W_-.5]];
- const v=new THREE.Vector3();let best=null;
- for(let tz=-3;tz<=7;tz+=.25)for(let d=6;d<=95;d+=.5){
-  camera.position.set(0,Math.sin(el)*d,tz+Math.cos(el)*d);camera.lookAt(0,0,tz);camera.updateMatrixWorld();
-  let ok=true,bt=9;
-  for(const p of lo){v.set(...p).project(camera);if(v.x<xMin||v.x>xMax||v.y<yB){ok=false;break}bt=Math.min(bt,v.y)}
-  if(ok)for(const p of (land?hi.slice(0,2):hi)){v.set(...p).project(camera);if(v.z>1||Math.abs(v.x)>xHi||v.y>yT){ok=false;break}}
-  if(ok){if(!best||d<best.d-.01||(Math.abs(d-best.d)<.01&&bt<best.bt))best={d,tz,bt};break}}
+ const v=new THREE.Vector3();camera.setViewOffset(w,h,-(left-right)/2,0,w,h);camera.updateProjectionMatrix();
+ const solve3=(el)=>{let best=null;
+  for(let tz=-3;tz<=7;tz+=.25)for(let d=6;d<=95;d+=.5){
+   camera.position.set(0,Math.sin(el)*d,tz+Math.cos(el)*d);camera.lookAt(0,0,tz);camera.updateMatrixWorld();
+   let ok=true,bt=9;
+   for(const p of lo){v.set(...p).project(camera);if(v.x<xMin||v.x>xMax||v.y<yB){ok=false;break}bt=Math.min(bt,v.y)}
+   if(ok)for(const p of (land?hi.slice(0,2):hi)){v.set(...p).project(camera);if(v.z>1||Math.abs(v.x)>xHi||v.y>yT){ok=false;break}}
+   if(ok){if(!best||d<best.d-.01||(Math.abs(d-best.d)<.01&&bt<best.bt))best={d,tz,bt};break}}
+  return best;};
+ let best=solve3(el);
+ if(!land&&best){const d0=best.d;for(let e2=el+.04;e2<=1.4;e2+=.04){const b2=solve3(e2);if(!b2||b2.d>d0+1)break;best=b2;el=e2;if((b2.bt+1)/2*h-bot<34)break;}}
+ QSTAND=QQ(-(el-.22),0);
  if(!best)best={d:40,tz:0};
  camBase={p:new THREE.Vector3(0,Math.sin(el)*best.d,best.tz+Math.cos(el)*best.d),t:new THREE.Vector3(0,0,best.tz)};
  camera.position.copy(camBase.p);camera.lookAt(camBase.t);camera.updateMatrixWorld();
