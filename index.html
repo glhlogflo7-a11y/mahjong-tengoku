@@ -64,7 +64,7 @@ body.tengoku #app::after{content:'天国モード';position:fixed;top:calc(52px 
 #tgCut.show{display:block;animation:tgPop 2.6s forwards ease-out}#tgCut .t{font-size:clamp(18px,5.6vw,24px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff59d;text-shadow:0 2px 6px rgba(0,0,0,.8)}#tgCut .s{margin-top:6px;font-size:15px;font-weight:700}
 body.tengoku[data-tg="2"] #app::after{content:'超天国モード';background:linear-gradient(90deg,#ffe082,#ffb300,#ff6f00);color:#3e2723;text-shadow:none}
 body.tengoku[data-tg="3"] #app::after{content:'神域天国モード';background:linear-gradient(90deg,#fff59d,#ff1f5a,#9a2bff,#16a0ff,#fff59d);color:#fff}
-#pwaRow{position:relative;margin-top:4px!important;flex-direction:column;gap:6px}#pwaRow .btn{flex:none;width:100%;font-size:15px;white-space:normal;line-height:1.3;min-height:42px}#pwaTip{display:none;position:absolute;top:-11px;right:16px;z-index:2;pointer-events:none;background:#ffd84a;color:#3a2200;font-size:11px;font-weight:900;padding:1px 8px;border-radius:9px;border:1px solid #fff3b0;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.4)}#pwaTip::after{content:'';position:absolute;bottom:-5px;right:14px;border:3px solid transparent;border-top-color:#ffd84a;border-bottom:0}#bInstall,#bVoice{margin:0}#bVoice[aria-pressed=false]{opacity:.65}.pwaNote{font-size:15px;line-height:1.9}.pwaNote b{color:#ffd84a}
+#pwaRow{position:relative;margin:2px 0 8px!important}#pwaRow .btn{flex:none;width:100%;font-size:14px;white-space:nowrap;line-height:1.3;min-height:40px}#pwaTip{display:none;position:absolute;top:-9px;right:14px;z-index:2;background:#ffd84a;color:#3a2205;font-size:11px;line-height:1.3;padding:1px 8px;border-radius:8px;font-weight:900}#pwaTip::after{content:'';position:absolute;bottom:-5px;right:14px;border:3px solid transparent;border-top-color:#ffd84a;border-bottom:0}#bInstall,#bVoice{margin:0}#bVoice[aria-pressed=false]{opacity:.65}.pwaNote{font-size:15px;line-height:1.9}.pwaNote b{color:#ffd84a}
 #lgv{z-index:42}#lgv .box{max-height:92dvh;overflow:auto}
 .card7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
 .card7 .d{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);font-weight:900;font-size:16px}
@@ -408,13 +408,12 @@ body.ultra .tbl{background:linear-gradient(120deg,#ff1f5a,#ffb300,#2bd96b,#16a0f
 .logo .t:nth-child(odd){transform:translateY(2px)}
 #title h1{font-family:'Zen Antique',serif;font-weight:400;font-size:clamp(34px,min(11vw,6.5dvh),52px);line-height:1.05;margin:6px 0 0;text-align:center;color:#fff;text-shadow:0 3px 0 #0a2a18,0 0 20px rgba(233,196,106,.4)}
 #title .subt{text-align:center;color:#ff5a5a;font-weight:900;margin:4px 0 6px;text-shadow:0 0 10px #ff0000}
-#title .sec{background:rgba(0,0,0,.22);border-radius:12px;padding:6px 10px 8px;margin:8px 0}
-#title .sec h3{margin:2px 0 6px;font-size:13px;color:#e9c46a;font-weight:900;letter-spacing:2px}
-#title details{margin:6px 0;padding:2px 12px}#title details summary{font-size:15px;position:relative;list-style:none}#title details summary::-webkit-details-marker{display:none}
-#title details summary::before{content:"▶";display:inline-block;margin-right:8px;font-size:12px;color:#e9c46a;transition:transform .15s}#title details[open] summary::before{transform:rotate(90deg)}
-#title details .tb2{margin:4px 0}#title details .row{margin:6px 0}
-#title #bNew{font-size:20px;min-height:56px}
-#pwaTip{position:absolute;right:0;top:3px;font-size:11px;line-height:1.3;background:#ffd84a;color:#3a2205;padding:1px 8px;border-radius:8px;font-weight:900}
+#title .sec{background:rgba(0,0,0,.22);border-radius:12px;padding:6px 8px;margin:6px 0}
+#title .tb2 .btn{min-height:min(48px,6.2dvh)}#title #bNew{font-size:20px;min-height:min(56px,7dvh)}
+#title .t3 .btn{font-size:13px;padding:0 2px}#title #bVoice{font-size:12px;padding:0 3px}
+#title .sec .tb2{margin:4px 0}#title #storyInfo{margin:2px 0}
+#title .sec .mline{margin:2px auto}
+@media (max-height:760px){#logo{display:none}}
 details{margin-top:8px;font-size:14px;background:rgba(0,0,0,.25);border-radius:10px;padding:8px 12px}
 details summary{cursor:pointer;min-height:32px;line-height:32px}
 details li{margin:4px 0}
@@ -466,31 +465,24 @@ details li{margin:4px 0}
   <div class="logo" id="logo"></div>
   <h1>麻雀天国</h1>
   <div id="msg"></div>
-  <div class="sec"><h3>あそぶ</h3>
+  <div class="tb2" id="pwaRow"><button class="btn sub" id="bInstall" style="display:none"></button><span id="pwaTip">アプリとして遊べる！</span></div>
+  <div class="sec">
    <div class="tb2"><button class="btn" id="bNew">はじめから</button></div>
-   <div class="tb2"><button class="btn sub" id="bCont">続きから</button><button class="btn sub" id="bStory">ストーリー</button></div>
-   <div class="tb2"><button class="btn sub" id="bDaily">今日の一局</button><button class="btn" id="bYkm" style="background:linear-gradient(90deg,#ff5a8a,#ffd84a,#5ad6ff,#b07bff);color:#2a1a04">役満モード</button></div>
-   <div class="tb2"><button class="btn" id="bNet" style="background:linear-gradient(90deg,#2fb6ff,#7a5cff);color:#fff">オンライン対戦</button></div>
+   <div class="tb2 t3"><button class="btn sub" id="bCont">続きから</button><button class="btn sub" id="bStory">ストーリー</button><button class="btn sub" id="bDaily">今日の一局</button></div>
+   <div class="tb2"><button class="btn" id="bYkm" style="background:linear-gradient(90deg,#ff5a8a,#ffd84a,#5ad6ff,#b07bff);color:#2a1a04">役満モード</button><button class="btn" id="bNet" style="background:linear-gradient(90deg,#2fb6ff,#7a5cff);color:#fff">オンライン対戦</button></div>
    <div id="storyInfo" class="tip"></div>
   </div>
-  <div class="sec"><h3>対戦相手</h3>
+  <div class="sec">
    <div class="pick" id="pick"></div>
    <div class="row"><span>CPUの強さ</span><div class="seg" data-set="cpu"></div></div>
    <div class="row"><span>対局</span><div class="seg" data-set="len"></div></div>
   </div>
-  <details name="tg"><summary>まなぶ・きろく</summary>
+  <div class="tb2"><button class="btn sub" id="bSet">設定・ルール</button><button class="btn sub" id="bMore">▶ そのほか</button></div>
+  <div class="sec" id="more" style="display:none">
    <div class="tb2"><button class="btn sub" id="bLearn">麻雀教室</button><button class="btn sub" id="bZukan">役満図鑑</button></div>
-   <div class="tb2"><button class="btn sub" id="bStat">戦績・役図鑑</button></div>
-  </details>
-  <details name="tg"><summary>牌のデザイン</summary>
-   <div class="row"><div class="seg2" id="skinSeg"></div></div>
-  </details>
-  <details name="tg"><summary>設定・ルール</summary>
-   <div class="tb2"><button class="btn sub" id="bSet">設定・ルール</button></div>
-  </details>
-  <details name="tg" id="pwaDet"><summary>ホーム画面・音声<span id="pwaTip">アプリとして遊べる！</span></summary>
-   <div class="tb2" id="pwaRow"><button class="btn sub" id="bInstall" style="display:none"></button><button class="btn sub" id="bVoice"></button></div>
-  </details>
+   <div class="tb2"><button class="btn sub" id="bStat">戦績・役図鑑</button><button class="btn sub" id="bVoice"></button></div>
+   <div class="row"><span>牌のデザイン</span><div class="seg2" id="skinSeg"></div></div>
+  </div>
  </div>
 </div>
 <div id="menu" class="ov dim">
@@ -1417,6 +1409,7 @@ $('#mAuto').onclick=()=>{$('#bAuto').click();syncM();};
 $('#mBgm2').onclick=()=>{$('#bBgm').click();syncM();};
 $('#mFull').onclick=()=>{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;let ok=false;try{const p=f&&f.call(d);ok=!!f;if(p&&p.catch)p.catch(()=>banner('この画面では全画面にできません'));}catch(e){}if(!ok)banner('この画面では全画面にできません');};
 function toTitle(msg){netLeave3();stpStop3();lampOff3();document.body.classList.remove('fever','ren3','tengoku');delete document.body.dataset.tg;renBadge3(0);setTimeout(loginChk3,500);$('#cut').classList.remove('on');GEN++;paused=false;S=null;clear3();sel=null;ui='';$$('.ov').forEach(o=>o.classList.remove('on'));$('#flash').classList.remove('on');document.body.classList.remove('super','ultra');bgmMode('n');$('#title').classList.add('on');$('#msg').textContent=msg;$('#bCont').disabled=!loadSave();segs();titleExtra3();}
+$('#bMore').onclick=()=>{const m=$('#more'),o=m.style.display==='none';m.style.display=o?'block':'none';$('#bMore').textContent=(o?'▼':'▶')+' そのほか';se('tap');};
 $('#bCont').onclick=()=>{const s=loadSave();if(!s)return;se('tap');GEN++;paused=false;S=s;S.riichiPending=false;ui='';$('#title').classList.remove('on');
  setMood();setFace('n');render();
  if(S.phase==='p_turn'){if(S.drawn!=null)afterPlayerDraw();else render();}
