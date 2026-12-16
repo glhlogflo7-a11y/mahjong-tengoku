@@ -64,7 +64,7 @@ body.tengoku #app::after{content:'天国モード';position:fixed;top:calc(52px 
 #tgCut.show{display:block;animation:tgPop 2.6s forwards ease-out}#tgCut .t{font-size:clamp(18px,5.6vw,24px);white-space:nowrap;font-weight:900;letter-spacing:.04em;color:#fff59d;text-shadow:0 2px 6px rgba(0,0,0,.8)}#tgCut .s{margin-top:6px;font-size:15px;font-weight:700}
 body.tengoku[data-tg="2"] #app::after{content:'超天国モード';background:linear-gradient(90deg,#ffe082,#ffb300,#ff6f00);color:#3e2723;text-shadow:none}
 body.tengoku[data-tg="3"] #app::after{content:'神域天国モード';background:linear-gradient(90deg,#fff59d,#ff1f5a,#9a2bff,#16a0ff,#fff59d);color:#fff}
-#bInstall{margin-top:6px}.pwaNote{font-size:15px;line-height:1.9}.pwaNote b{color:#ffd84a}
+#pwaRow .btn{flex:1;font-size:13px}#bInstall,#bVoice{margin:0}#bVoice[aria-pressed=false]{opacity:.65}.pwaNote{font-size:15px;line-height:1.9}.pwaNote b{color:#ffd84a}
 #lgv{z-index:42}#lgv .box{max-height:92dvh;overflow:auto}
 .card7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
 .card7 .d{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);font-weight:900;font-size:16px}
@@ -459,6 +459,7 @@ details li{margin:4px 0}
   <div class="logo" id="logo"></div>
   <h1>麻雀天国</h1>
   <div id="msg"></div>
+  <div class="tb2" id="pwaRow"><button class="btn sub" id="bInstall" style="display:none"></button><button class="btn sub" id="bVoice"></button></div>
   <div class="tb2"><button class="btn" id="bNew">はじめから</button><button class="btn sub" id="bCont">続きから</button></div>
   <div class="tb2"><button class="btn" id="bStory">ストーリー</button><button class="btn sub" id="bDaily">今日の一局</button></div>
   <div class="tb2"><button class="btn" id="bNet" style="background:linear-gradient(90deg,#2fb6ff,#7a5cff);color:#fff">オンライン対戦</button><button class="btn" id="bYkm" style="background:linear-gradient(90deg,#ff5a8a,#ffd84a,#5ad6ff,#b07bff);color:#2a1a04">役満モード</button></div>
@@ -468,7 +469,6 @@ details li{margin:4px 0}
   <div class="row"><span>CPUの強さ</span><div class="seg" data-set="cpu"></div></div>
   <div class="row"><span>対局</span><div class="seg" data-set="len"></div></div>
   <div class="tb2"><button class="btn sub" id="bLearn">麻雀教室</button><button class="btn sub" id="bZukan">役満図鑑</button></div>
-  <button class="btn sub" id="bInstall" style="display:none"></button>
   <div class="tb2"><button class="btn sub" id="bSet">設定・ルール</button><button class="btn sub" id="bStat">戦績・役図鑑</button></div>
  </div>
 </div>
@@ -1037,7 +1037,7 @@ function avatarSVG(c,m){
 }
 function setPFace(m){const e=$('#pav');if(e)e.innerHTML=avatarSVG(PLAYER,m);}
 function setFace(m){mood=m;$('#av').innerHTML=avatarSVG(ch(),m);}
-function react(key,m,extra){if(S&&S.net)return;let L=ch().L[key];if(!L)return;let lv3=0;try{if(key==='start'||key==='win'||key==='lose'){const ci=CH.indexOf(ch()),lv=loveLv3(ci),x=lv&&LOVEX3[ci]&&LOVEX3[ci][lv]&&LOVEX3[ci][lv][key];if(x&&x.length&&Math.random()<.6){L=x;lv3=1;}}}catch(e){}const line=(extra?extra+'！ ':'')+L[Math.floor((lv3?Math.random():rnd())*L.length)];lastLine=line;setFace(m||'n');
+function react(key,m,extra){if(S&&S.net)return;let L=ch().L[key];if(!L)return;let lv3=0;try{if(key==='start'||key==='win'||key==='lose'){const ci=CH.indexOf(ch()),lv=loveLv3(ci),x=lv&&LOVEX3[ci]&&LOVEX3[ci][lv]&&LOVEX3[ci][lv][key];if(x&&x.length&&Math.random()<.6){L=x;lv3=1;}}}catch(e){}const line=(extra?extra+'！ ':'')+L[Math.floor((lv3?Math.random():rnd())*L.length)];lastLine=line;setFace(m||'n');if(!lv3&&!extra&&(key==='start'||key==='riichi'||key==='win'||key==='lose')&&L[0]&&line===L[0]){try{playVoice3(CH.indexOf(ch()),key);}catch(e){}}
  cutIn3(line,m||'n',key==='call'?1.3:1.9);}
 function cutIn3(line,m,sec){const c=$('#cut');$('#cutP').innerHTML=avatarSVG(ch(),m);const l=$('#cutL');l.textContent=line;const n=document.createElement('span');n.className='cn';n.textContent=ch().name;l.prepend(n);
  c.style.setProperty('--cd',sec+'s');c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>c.classList.remove('on'),sec*1000+50);}
@@ -1833,10 +1833,19 @@ function misLine3(){const m=misToday3(),d=m.ids.filter(id=>m.done[id]).length;re
 document.addEventListener('click',e=>{if(e.target.closest('#bMis')){se('tap');$('#lgBox').innerHTML=loginHTML3(loginGet3(),false);$('#lgv').classList.add('on');}});
 
 
+
+// ---- セリフ音声（ON/OFF）。音声ファイル ./voices/{キャラ}_{場面}.mp3 があれば鳴らし、なければ何もしない
+const VOICE3={on:true,ids:['haru','gen','shinobu','minami','mj7','tenko'],miss:{},cur:null};
+try{const v=localStorage.getItem('mahjong_tengoku_voice_on');if(v!==null)VOICE3.on=(v==='true');}catch(e){}
+function voiceBtn3(){const b=$('#bVoice');if(!b)return;b.textContent=VOICE3.on?'🔊 セリフ音声：オン':'🔇 セリフ音声：オフ';b.setAttribute('aria-pressed',String(VOICE3.on));}
+$('#bVoice').onclick=()=>{VOICE3.on=!VOICE3.on;try{localStorage.setItem('mahjong_tengoku_voice_on',String(VOICE3.on));}catch(e){}if(!VOICE3.on&&VOICE3.cur){try{VOICE3.cur.pause();}catch(e){}}voiceBtn3();se('tap');};
+function playVoice3(ci,key){if(!VOICE3.on||!VOICE3.ids[ci])return;const u='voices/'+VOICE3.ids[ci]+'_'+key+'.mp3';if(VOICE3.miss[u])return;
+ try{if(VOICE3.cur)VOICE3.cur.pause();const a=new Audio(u);a.volume=.9;a.onerror=()=>{VOICE3.miss[u]=1;};VOICE3.cur=a;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
+voiceBtn3();
 // ---- ホーム画面に追加（ボタン・案内）
 let PWAP3=null;const PWA_URL3='https://glhlogflo7-a11y.github.io/mahjong-tengoku/';
 const pwaStand3=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;}catch(e){return false;}};
-function pwaBtn3(){const b=$('#bInstall');if(!b)return;if(pwaStand3()){b.style.display='none';return;}b.style.display='';b.textContent=PWAP3?'📲 ホーム画面に追加':'📲 ホーム画面への追加のしかた';}
+function pwaBtn3(){const b=$('#bInstall');if(!b)return;if(pwaStand3()){b.style.display='none';return;}b.style.display='';b.textContent='📲 ホーム画面に追加';}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWAP3=e;pwaBtn3();});
 window.addEventListener('appinstalled',()=>{PWAP3=null;pwaBtn3();try{banner('ホーム画面に追加しました！');}catch(e){}});
 function pwaGuide3(){const here=/github\.io$/.test(location.hostname);
